@@ -1,8 +1,8 @@
 # Week 1 听力与阅读训练包（Part 1/2 听音唤醒 + Part 7 短篇精读）
 
-> **音频生成提示**：运行以下命令即可在本地 `audio_cache/week-01/` 下生成美/英/澳混合口音听力音频（可拷贝到手机通勤听）：
+> **音频生成提示（macOS / Windows 通用，`edge-tts` 真人级神经语音）**：运行以下命令即可在本地 `audio_cache/week-01/` 下生成美/英/澳混合口音听力音频（可拷贝到手机通勤听）：
 > ```bash
-> python3 scripts/generate_audio.py practice/weeks/week-01/reading-listening.md
+> uv run --with edge-tts python scripts/generate_audio.py practice/weeks/week-01/reading-listening.md
 > ```
 
 ---

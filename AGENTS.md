@@ -50,7 +50,9 @@ description: TOEIC 2027 personal study coach rules and daily workflow for this r
    - 汇总本周实际学时、各 Part 正确率变化、最高频错因 Top 3。
    - 若本周因加班落后，不指责，直接**动态裁剪/顺延任务**，确保下周能零负罪感重新跑起来。
 4. **「生成听力音频」**
-   - 引导或运行 `python3 scripts/generate_audio.py <markdown_or_script>` 生成本地多口音听力音频到 `audio_cache/`（不会提交到 Git）。
+   - 无论在 macOS 还是 Windows 电脑上，**统一默认使用 `edge-tts` 神经语音**（美音/英音/澳音/中文，杜绝系统自带机械电子音）生成本地音频到 `audio_cache/`（不会提交到 Git）：
+     `uv run --with edge-tts python scripts/generate_audio.py <markdown_path>`
+   - 如目标电脑未安装 `uv`，则使用 `pip install edge-tts` 后运行 `python scripts/generate_audio.py <markdown_path>`（若 Windows 未装 `ffmpeg`，仍可正常合并 MP3，安装 `ffmpeg` 后停顿衔接最自然）。
 5. **「同步进度」/「提交代码」**
    - 检查 `git status` 和 `git diff`，用清晰规范的 commit message（例如 `study(week-01): complete Day 1 vocab & Part 5 drill`）提交并推送到远程 GitHub 仓库（推送需用户确认或在允许的网络环境下执行）。
 

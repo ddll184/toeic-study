@@ -16,10 +16,12 @@ Supports:
   - `edge-tts` (optional neural voices: `pip install edge-tts`)
   - macOS built-in `say` + `ffmpeg` (zero Python dependencies, works offline)
 
-Usage:
-  uv run --with edge-tts python3 scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md
-  uv run --with edge-tts python3 scripts/generate_audio.py practice/weeks/week-01/reading-listening.md
-  python3 scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md --engine say
+Usage (macOS & Windows):
+  uv run --with edge-tts python scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md
+  uv run --with edge-tts python scripts/generate_audio.py practice/weeks/week-01/reading-listening.md
+
+  # Without uv (after `pip install edge-tts`):
+  python scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md
 """
 
 import argparse
@@ -291,9 +293,9 @@ def main() -> int:
     parser.add_argument("markdown_file", type=Path, help="Markdown file with AUDIO_START or VOCAB_AUDIO_START blocks.")
     parser.add_argument(
         "--engine",
-        choices=["auto", "edge-tts", "say"],
-        default="auto",
-        help="TTS engine (default: auto, prefers edge-tts if installed, else macOS say).",
+        choices=["edge-tts", "say"],
+        default="edge-tts",
+        help="TTS engine (default: edge-tts neural voices for both macOS & Windows).",
     )
     parser.add_argument(
         "--rate",
@@ -324,15 +326,20 @@ def main() -> int:
 
     has_edge = importlib.util.find_spec("edge_tts") is not None
     engine = args.engine
-    if engine == "auto":
-        engine = "edge-tts" if has_edge else "say"
 
-    if engine == "say" and shutil.which("say") is None:
+    if engine == "edge-tts" and not has_edge:
         print(
-            "Error: macOS `say` not found and `edge-tts` is not installed.\n"
-            "Install edge-tts via: pip install edge-tts",
+            "Error: `edge-tts` is not installed in the current Python environment.\n"
+            "Run with uv (recommended on macOS & Windows):\n"
+            f"  uv run --with edge-tts python scripts/generate_audio.py {md_path}\n"
+            "Or install via pip:\n"
+            "  pip install edge-tts",
             file=sys.stderr,
         )
+        return 1
+
+    if engine == "say" and shutil.which("say") is None:
+        print("Error: macOS `say` is only available on macOS. Use `--engine edge-tts` instead.", file=sys.stderr)
         return 1
 
     print(f"Using TTS engine: {engine} | Output directory: {out_dir}")

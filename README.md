@@ -27,7 +27,7 @@
 - **[notes/mistakes/mistake-notebook.md](./notes/mistakes/mistake-notebook.md)** — 个人错题本（带艾宾浩斯复习标记）
 - **[practice/diagnostic/2027-01-baseline-test.md](./practice/diagnostic/2027-01-baseline-test.md)** — 15 分钟快速摸底自测卷
 - **[practice/weeks/week-01/](./practice/weeks/week-01/)** — 第 1 周完整学习包
-- **[scripts/generate_audio.py](./scripts/generate_audio.py)** — 听力脚本转本地多口音音频工具（支持 macOS `say` 与 `edge-tts`）
+- **[scripts/generate_audio.py](./scripts/generate_audio.py)** — 跨平台（macOS / Windows）多口音听力 & 双语背词音频生成工具（默认使用 `edge-tts` 神经语音）
 
 ---
 
@@ -55,4 +55,14 @@ git commit -m "study(week-01): complete day 1 practice"
 git push
 ```
 
-> 音频文件默认生成在 `audio_cache/` 中且已被 `.gitignore` 忽略，保证 Git 仓库始终轻量、秒级同步。换电脑后如需重新生成某周音频，只需运行一次 `python3 scripts/generate_audio.py` 即可。
+> 音频文件默认生成在 `audio_cache/` 中且已被 `.gitignore` 忽略，保证 Git 仓库始终轻量、秒级同步。
+> 换到另一台电脑（包括 **Windows**）后，用 `edge-tts` 即可一键重新生成真人级多口音音频：
+> ```bash
+> # 推荐（macOS / Windows 通用，无需污染全局环境）
+> uv run --with edge-tts python scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md
+> uv run --with edge-tts python scripts/generate_audio.py practice/weeks/week-01/reading-listening.md
+>
+> # 若未安装 uv，可先 pip install edge-tts 后直接运行：
+> python scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md
+> ```
+> （Windows 如需最自然的词间停顿衔接，可选运行一次 `winget install Gyan.FFmpeg` 安装 `ffmpeg`。）

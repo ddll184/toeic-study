@@ -29,6 +29,6 @@
 
 ## 下一步立即行动
 
-1. 生成 Week 1 听力音频（`python3 scripts/generate_audio.py practice/weeks/week-01/reading-listening.md`），把音频放进手机，充分利用**电车/步行通勤**每天磨耳朵 15–20 分钟！
+1. 将 `audio_cache/week-01/` 下的 `edge-tts` 音频拷入手机，充分利用**电车/步行通勤**每天循环磨耳朵 15–20 分钟！（换电脑如 Windows 重新生成：`uv run --with edge-tts python scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md`）
 2. 复习错题本首批 9 组错题（重点攻破**介词/连词搭配**和 **4 组形近词**）。
 3. 开启 `practice/weeks/week-01/plan.md` 的 **Week 1 Day 1**（Batch 1 词汇 + Part 5 练习 1–5 题）。
