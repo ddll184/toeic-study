@@ -17,9 +17,9 @@ Supports:
   - macOS built-in `say` + `ffmpeg` (zero Python dependencies, works offline)
 
 Usage:
-  python3 scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md
-  python3 scripts/generate_audio.py practice/weeks/week-01/reading-listening.md
-  python3 scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md --rate 150
+  uv run --with edge-tts python3 scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md
+  uv run --with edge-tts python3 scripts/generate_audio.py practice/weeks/week-01/reading-listening.md
+  python3 scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md --engine say
 """
 
 import argparse
@@ -222,22 +222,42 @@ async def generate_with_edge_tts(
     import edge_tts  # type: ignore
 
     out_file = out_dir / f"{clip_name}.mp3"
+    sem = asyncio.Semaphore(4)
+
+    async def fetch_chunk(idx: int, tag: str, text: str, tmp_path: Path) -> Path:
+        voice = EDGE_VOICES.get(tag, EDGE_VOICES["US_F"])
+        seg_rate = "+0%" if tag == "ZH" else rate_pct
+        chunk = tmp_path / f"{idx:04d}.mp3"
+        async with sem:
+            for attempt in range(3):
+                try:
+                    communicate = edge_tts.Communicate(text, voice=voice, rate=seg_rate)
+                    await communicate.save(str(chunk))
+                    if chunk.exists() and chunk.stat().st_size > 256:
+                        return chunk
+                except Exception:
+                    if attempt == 2:
+                        raise
+                    await asyncio.sleep(1.0 * (attempt + 1))
+        raise RuntimeError(f"edge-tts failed to generate audio for segment {idx}: {text!r}")
+
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
-        chunks: list[Path] = []
-        for idx, (tag, text, _pause_ms) in enumerate(utterances, start=1):
-            voice = EDGE_VOICES.get(tag, EDGE_VOICES["US_F"])
-            chunk = tmp_path / f"{idx:04d}.mp3"
-            communicate = edge_tts.Communicate(text, voice=voice, rate=rate_pct)
-            await communicate.save(str(chunk))
-            chunks.append(chunk)
+        tasks = [
+            fetch_chunk(idx, tag, text, tmp_path)
+            for idx, (tag, text, _pause_ms) in enumerate(utterances, start=1)
+        ]
+        chunks = list(await asyncio.gather(*tasks))
 
         if shutil.which("ffmpeg"):
             inputs: list[str] = []
             filter_parts: list[str] = []
-            for i, p in enumerate(chunks):
+            for i, (p, (_tag, _text, pause_ms)) in enumerate(zip(chunks, utterances)):
+                pad_sec = pause_ms / 1000.0
                 inputs.extend(["-i", str(p)])
-                filter_parts.append(f"[{i}:a]aresample=24000,aformat=channel_layouts=mono[a{i}]")
+                filter_parts.append(
+                    f"[{i}:a]aresample=24000,aformat=channel_layouts=mono,apad=pad_dur={pad_sec:.2f}[a{i}]"
+                )
             concat_inputs = "".join(f"[a{i}]" for i in range(len(chunks)))
             filter_complex = ";".join(filter_parts) + f";{concat_inputs}concat=n={len(chunks)}:v=0:a=1[out]"
             subprocess.run(
@@ -252,7 +272,7 @@ async def generate_with_edge_tts(
                     "-c:a",
                     "libmp3lame",
                     "-q:a",
-                    "4",
+                    "3",
                     str(out_file),
                 ],
                 stdout=subprocess.DEVNULL,
