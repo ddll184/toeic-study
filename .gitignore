@@ -1,0 +1,20 @@
+# Generated local audio files (re-creatable via scripts/generate_audio.py)
+audio_cache/
+*.mp3
+*.wav
+*.aiff
+*.m4a
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
