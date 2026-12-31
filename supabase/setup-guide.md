@@ -46,14 +46,14 @@
 
 ## Step 4：填入配置并推送上线（30 秒）
 
-1. 左侧菜单点击 **Project Settings**（左下角齿轮）→ **API**（或 **Data API** / **API Keys**）：
-   - 复制 **Project URL**（形如 `https://xxxxxx.supabase.co`）
-   - 复制 **anon / public key**（`publishable` 或 `anon` 公开 key，⚠️ **千万不要复制 `service_role` / `secret` key**！）
+1. 左侧菜单点击 **Project Settings**（左下角齿轮）：
+   - 在 **Data API** 页面复制 **Project URL**（形如 `https://xxxxxx.supabase.co`）
+   - 在 **API Keys** 页面复制 **Publishable key**（以 `sb_publishable_...` 开头；⚠️ **千万不要复制 `Secret keys`**！）
 2. 打开本仓库 `docs/assets/config.js`，填进这两行（或直接发给 AI 导师帮你填好并推送）：
    ```js
    window.TOEIC_CONFIG = {
      supabaseUrl: "https://xxxxxx.supabase.co",
-     supabaseAnonKey: "eyJ...",
+     supabaseAnonKey: "sb_publishable_...",
      usernameDomain: "toeic.local",
    };
    ```
