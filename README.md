@@ -14,8 +14,17 @@
 
 ---
 
+## 在线学习网页（GitHub Pages）
+
+- **在线访问地址**：`https://ddll184.github.io/toeic-study/`（在 GitHub 仓库设置中切换为 Public 并开启 Pages → Branch `main` / `/docs` 后生效）
+- **核心功能**：手机通勤一键磨耳朵（美音→英音→中文→短语连播 + 点击单字精准发声 + 0.8x–1.2x 倍速/单句循环）、Part 1/2 盲听模式、Part 5/7 即时判分、错题本 & 日语避坑清单、以及「一键复制今日战报」回传给 AI 导师同步进度。
+- **手机端类 App 体验**：iOS Safari 点击「分享 → 添加到主屏幕」，即可像原生 App 一样全屏打开通勤学习。
+
+---
+
 ## 目录导航
 
+- **[docs/](./docs/)** — GitHub Pages 在线学习网页（含 `audio/` 真人级神经语音 MP3 与精确时间戳）
 - **[AGENTS.md](./AGENTS.md)** — AI 导师规则（换电脑克隆仓库后打开 Antigravity 即可无缝续学）
 - **[plan/2027-roadmap.md](./plan/2027-roadmap.md)** — 2027 全年四阶段备考路线图与日本考位报名指南
 - **[progress/dashboard.md](./progress/dashboard.md)** — 当前进度看板（阶段、周数、学时、里程碑）
@@ -27,7 +36,8 @@
 - **[notes/mistakes/mistake-notebook.md](./notes/mistakes/mistake-notebook.md)** — 个人错题本（带艾宾浩斯复习标记）
 - **[practice/diagnostic/2027-01-baseline-test.md](./practice/diagnostic/2027-01-baseline-test.md)** — 15 分钟快速摸底自测卷
 - **[practice/weeks/week-01/](./practice/weeks/week-01/)** — 第 1 周完整学习包
-- **[scripts/generate_audio.py](./scripts/generate_audio.py)** — 跨平台（macOS / Windows）多口音听力 & 双语背词音频生成工具（默认使用 `edge-tts` 神经语音）
+- **[scripts/generate_audio.py](./scripts/generate_audio.py)** — 跨平台（macOS / Windows）多口音听力 & 双语背词音频生成工具（默认使用 `edge-tts` 神经语音，自动输出 `docs/audio/` 与 `timestamps.json`）
+- **[scripts/build_site.py](./scripts/build_site.py)** — 零依赖静态网页数据构建脚本（将 Markdown 讲义、错题本与音频时间戳编译为 `docs/data/study-data.json`）
 
 ---
 
@@ -55,14 +65,17 @@ git commit -m "study(week-01): complete day 1 practice"
 git push
 ```
 
-> 音频文件默认生成在 `audio_cache/` 中且已被 `.gitignore` 忽略，保证 Git 仓库始终轻量、秒级同步。
-> 换到另一台电脑（包括 **Windows**）后，用 `edge-tts` 即可一键重新生成真人级多口音音频：
+> 网页版音频已直接存放在 `docs/audio/` 中随仓库一起同步，换到 Windows 电脑克隆后即可直接本地或在线播放。
+> 后续新增学习周（如 Week 2）后，只需运行两步即可更新音频与网页：
 > ```bash
-> # 推荐（macOS / Windows 通用，无需污染全局环境）
+> # 1. 生成真人级多口音音频 + 精确时间戳（macOS / Windows 通用）
 > uv run --with edge-tts python scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md
 > uv run --with edge-tts python scripts/generate_audio.py practice/weeks/week-01/reading-listening.md
 >
-> # 若未安装 uv，可先 pip install edge-tts 后直接运行：
-> python scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md
+> # 2. 编译网页数据（纯 Python 标准库，零 Node.js 依赖）
+> python scripts/build_site.py
+>
+> # 本地预览网页（可选）：
+> python -m http.server 8000 -d docs
 > ```
 > （Windows 如需最自然的词间停顿衔接，可选运行一次 `winget install Gyan.FFmpeg` 安装 `ffmpeg`。）

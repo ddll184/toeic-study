@@ -49,12 +49,14 @@ description: TOEIC 2027 personal study coach rules and daily workflow for this r
 3. **「周复盘」/「阶段总结」**
    - 汇总本周实际学时、各 Part 正确率变化、最高频错因 Top 3。
    - 若本周因加班落后，不指责，直接**动态裁剪/顺延任务**，确保下周能零负罪感重新跑起来。
-4. **「生成听力音频」**
-   - 无论在 macOS 还是 Windows 电脑上，**统一默认使用 `edge-tts` 神经语音**（美音/英音/澳音/中文，杜绝系统自带机械电子音）生成本地音频到 `audio_cache/`（不会提交到 Git）：
+4. **「生成听力音频」&「构建网页」**
+   - 无论在 macOS 还是 Windows 电脑上，**统一默认使用 `edge-tts` 神经语音**（美音/英音/澳音/中文，杜绝系统自带机械电子音）生成在线音频 + 精确时间戳到 `docs/audio/`（随网页一起提交到 GitHub Pages）：
      `uv run --with edge-tts python scripts/generate_audio.py <markdown_path>`
-   - 如目标电脑未安装 `uv`，则使用 `pip install edge-tts` 后运行 `python scripts/generate_audio.py <markdown_path>`（若 Windows 未装 `ffmpeg`，仍可正常合并 MP3，安装 `ffmpeg` 后停顿衔接最自然）。
+   - 每次更新学习内容、错题本、进度看板或音频后，运行跨平台零依赖构建脚本刷新网页数据：
+     `python scripts/build_site.py`
+   - 如目标电脑未安装 `uv`，则使用 `pip install edge-tts` 后运行 `python scripts/generate_audio.py <markdown_path>`。
 5. **「同步进度」/「提交代码」**
-   - 检查 `git status` 和 `git diff`，用清晰规范的 commit message（例如 `study(week-01): complete Day 1 vocab & Part 5 drill`）提交并推送到远程 GitHub 仓库（推送需用户确认或在允许的网络环境下执行）。
+   - 先确认 `python scripts/build_site.py` 已更新 `docs/data/study-data.json`，再检查 `git status` 和 `git diff`，用清晰规范的 commit message 提交并推送到远程 GitHub 仓库（推送后 GitHub Pages 网页会在约 30 秒内自动生效；推送需用户确认或在允许的网络环境下执行）。
 
 ## 4. 教学铁律（High-ROI 原则）
 

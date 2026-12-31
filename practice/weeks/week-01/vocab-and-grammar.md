@@ -173,3 +173,18 @@ efficient | 高效的 | run more efficiently
 
 10. The supplier will ______ us of any changes to the component delivery schedule.
     - (A) notify  (B) notification  (C) notified  (D) notifying
+
+<!-- ANSWERS_JSON: part5
+{
+  "1": {"answer": "B", "explain": "空格前有动词 obtain 和形容词 written，后接介词 from，缺名词作宾语 → approval（书面批准）。"},
+  "2": {"answer": "C", "explain": "槽位结构 a + ____ + 名词(procedure)，填形容词 → reliable（可靠的流程）。"},
+  "3": {"answer": "B", "explain": "主谓宾 submit your monthly expense reports 已完整，缺副词修饰动词 submit → promptly（迅速/准时地）。"},
+  "4": {"answer": "B", "explain": "空格位于 be 和过去分词 restricted 之间，缺副词修饰动作状态 → temporarily（暂时受限）。"},
+  "5": {"answer": "C", "explain": "经典槽位 the + ____ + of，必选名词 → maintenance（设备维护）。"},
+  "6": {"answer": "C", "explain": "修饰动词 runs（运行得更高效），需用副词比较级 more efficiently。"},
+  "7": {"answer": "B", "explain": "系动词 is 后作表语，填形容词 → mandatory（强制的）。"},
+  "8": {"answer": "C", "explain": "any 后缺名词，且前文 apologize 对应负面含义 → inconvenience（不便，常作不可数名词）。"},
+  "9": {"answer": "D", "explain": "your continued + ____（所有格+形容词后缺名词）→ cooperation（合作/配合）。"},
+  "10": {"answer": "A", "explain": "情态动词 will 后接动词原形，且固定搭配 notify A of B → notify（通知）。"}
+}
+-->

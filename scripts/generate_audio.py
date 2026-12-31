@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 """
-TOEIC Multi-Accent Listening & Bilingual Vocab Audio Generator
---------------------------------------------------------------
-Generates local `.mp3` clips in `audio_cache/` from Markdown study files:
+TOEIC Multi-Accent Listening & Bilingual Vocab Audio Generator (with Sprite Timestamps)
+---------------------------------------------------------------------------------------
+Generates `.mp3` clips + `timestamps.json` in `docs/audio/<folder>/` (default) or a
+custom `--out-dir` from Markdown study files:
 
 1. Listening script blocks:
    `<!-- AUDIO_START: clip_name --> ... <!-- AUDIO_END -->`
    Lines tagged with [US_M], [US_F], [UK_M], [UK_F], [AU_M], [AU_F], [CA_M], [CA_F], [ZH]
+   Numbered questions (`1. ...`, `2. ...`) are automatically grouped into per-question
+   timestamp cues so the web player supports single-question jump & repeat!
 
 2. Commute Vocabulary Audio blocks (EN US -> EN UK -> ZH meaning -> EN phrase):
    `<!-- VOCAB_AUDIO_START: clip_name --> ... <!-- VOCAB_AUDIO_END -->`
    Each line format: `word | zh_meaning | example_phrase`
-
-Supports:
-  - `edge-tts` (optional neural voices: `pip install edge-tts`)
-  - macOS built-in `say` + `ffmpeg` (zero Python dependencies, works offline)
+   Records exact `[start, end]` timestamps per word so the web app supports both
+   continuous commute playback (with live card highlighting) and tap-to-play per word!
 
 Usage (macOS & Windows):
   uv run --with edge-tts python scripts/generate_audio.py practice/weeks/week-01/vocab-and-grammar.md
@@ -27,11 +28,13 @@ Usage (macOS & Windows):
 import argparse
 import asyncio
 import importlib.util
+import json
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 
 EDGE_VOICES = {
@@ -46,7 +49,6 @@ EDGE_VOICES = {
     "ZH": "zh-CN-XiaoxiaoNeural",
 }
 
-# Only natural-sounding macOS voices (avoid robotic novelty voices like Fred/Ralph)
 MAC_SAY_CANDIDATES = {
     "US_M": ["Alex", "Samantha", "Daniel"],
     "US_F": ["Samantha", "Ava", "Victoria"],
@@ -60,38 +62,100 @@ MAC_SAY_CANDIDATES = {
 }
 
 
-def parse_audio_blocks(md_path: Path) -> list[tuple[str, list[tuple[str, str, int]]]]:
-    """
-    Extract both AUDIO_START and VOCAB_AUDIO_START blocks from Markdown.
-    Returns list of (clip_name, [(voice_tag, text, pause_ms), ...]).
-    """
-    content = md_path.read_text(encoding="utf-8")
-    blocks: list[tuple[str, list[tuple[str, str, int]]]] = []
+@dataclass
+class Segment:
+    voice_tag: str
+    text: str
+    pause_ms: int
+    group_id: str
+    group_label: str
 
-    # 1. Standard listening script blocks
+
+@dataclass
+class AudioBlock:
+    clip_name: str
+    kind: str  # "vocab" | "listening"
+    segments: list[Segment]
+
+
+def parse_audio_blocks(md_path: Path) -> list[AudioBlock]:
+    """Extract AUDIO_START and VOCAB_AUDIO_START blocks with logical grouping metadata."""
+    content = md_path.read_text(encoding="utf-8")
+    blocks: list[AudioBlock] = []
+
+    # 1. Listening script blocks
     audio_pattern = re.compile(
         r"<!--\s*AUDIO_START:\s*([A-Za-z0-9_\-]+)\s*-->(.*?)<!--\s*AUDIO_END\s*-->",
         re.DOTALL,
     )
-    line_pattern = re.compile(r"^(?:\d+\.\s*)?\[([A-Z]{2}(?:_[MF])?)\]\s*(.+)$")
+    numbered_line_re = re.compile(r"^(\d+)\.\s*\[([A-Z]{2}(?:_[MF])?)\]\s*(.+)$")
+    plain_tag_re = re.compile(r"^\[([A-Z]{2}(?:_[MF])?)\]\s*(.+)$")
 
     for match in audio_pattern.finditer(content):
         clip_name = match.group(1).strip()
         body = match.group(2)
-        utterances: list[tuple[str, str, int]] = []
+        segments: list[Segment] = []
+        current_group_id = "q1"
+        current_group_label = "Question 1"
+        auto_idx = 0
+
         for raw_line in body.splitlines():
             line = raw_line.strip()
             if not line:
                 continue
-            m = line_pattern.match(line)
-            if m:
-                utterances.append((m.group(1), m.group(2).strip(), 900))
+            m_num = numbered_line_re.match(line)
+            if m_num:
+                qnum = m_num.group(1)
+                current_group_id = f"q{qnum}"
+                current_group_label = f"Question {qnum}"
+                segments.append(
+                    Segment(
+                        voice_tag=m_num.group(2),
+                        text=m_num.group(3).strip(),
+                        pause_ms=850,
+                        group_id=current_group_id,
+                        group_label=current_group_label,
+                    )
+                )
+                continue
+            m_plain = plain_tag_re.match(line)
+            if m_plain:
+                if not segments:
+                    auto_idx += 1
+                    current_group_id = f"q{auto_idx}"
+                    current_group_label = f"Line {auto_idx}"
+                segments.append(
+                    Segment(
+                        voice_tag=m_plain.group(1),
+                        text=m_plain.group(2).strip(),
+                        pause_ms=850,
+                        group_id=current_group_id,
+                        group_label=current_group_label,
+                    )
+                )
             else:
-                utterances.append(("US_F", line, 900))
-        if utterances:
-            blocks.append((clip_name, utterances))
+                if not segments:
+                    auto_idx += 1
+                    current_group_id = f"q{auto_idx}"
+                    current_group_label = f"Line {auto_idx}"
+                segments.append(
+                    Segment(
+                        voice_tag="US_F",
+                        text=line,
+                        pause_ms=850,
+                        group_id=current_group_id,
+                        group_label=current_group_label,
+                    )
+                )
 
-    # 2. Commute vocabulary drill blocks: `word | zh_meaning | example_phrase`
+        # Give slightly longer pause after the last line of each question group
+        for i in range(len(segments) - 1):
+            if segments[i].group_id != segments[i + 1].group_id:
+                segments[i].pause_ms = 1400
+        if segments:
+            blocks.append(AudioBlock(clip_name=clip_name, kind="listening", segments=segments))
+
+    # 2. Commute vocabulary blocks: `word | zh_meaning | example_phrase`
     vocab_pattern = re.compile(
         r"<!--\s*VOCAB_AUDIO_START:\s*([A-Za-z0-9_\-]+)\s*-->(.*?)<!--\s*VOCAB_AUDIO_END\s*-->",
         re.DOTALL,
@@ -99,7 +163,7 @@ def parse_audio_blocks(md_path: Path) -> list[tuple[str, list[tuple[str, str, in
     for match in vocab_pattern.finditer(content):
         clip_name = match.group(1).strip()
         body = match.group(2)
-        utterances = []
+        segments = []
         for raw_line in body.splitlines():
             line = raw_line.strip()
             if not line or line.startswith("#") or "|" not in line:
@@ -108,19 +172,79 @@ def parse_audio_blocks(md_path: Path) -> list[tuple[str, list[tuple[str, str, in
             word = parts[0]
             zh_meaning = parts[1] if len(parts) > 1 else ""
             phrase = parts[2] if len(parts) > 2 else ""
-            # US pronunciation -> UK pronunciation -> ZH meaning -> US phrase
-            utterances.append(("US_F", word, 650))
-            utterances.append(("UK_M", word, 600))
+            gid = re.sub(r"[^a-z0-9]+", "-", word.lower()).strip("-")
+
+            segments.append(Segment("US_F", word, 600, gid, word))
+            segments.append(Segment("UK_M", word, 550, gid, word))
             if zh_meaning:
-                utterances.append(("ZH", zh_meaning, 500))
+                segments.append(Segment("ZH", zh_meaning, 450, gid, word))
             if phrase:
-                utterances.append(("US_F", phrase, 1200))
+                segments.append(Segment("US_F", phrase, 1150, gid, word))
             else:
-                utterances.append(("US_F", word, 1100))
-        if utterances:
-            blocks.append((clip_name, utterances))
+                segments.append(Segment("US_F", word, 1050, gid, word))
+
+        if segments:
+            blocks.append(AudioBlock(clip_name=clip_name, kind="vocab", segments=segments))
 
     return blocks
+
+
+def probe_duration(audio_path: Path) -> float:
+    """Return exact audio duration in seconds via ffprobe (or MP3 size fallback)."""
+    if shutil.which("ffprobe"):
+        out = subprocess.check_output(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "csv=p=0",
+                str(audio_path),
+            ],
+            text=True,
+        ).strip()
+        if out:
+            return float(out)
+    # Fallback approximation for 48kbps edge-tts MP3 (6000 bytes/sec)
+    return audio_path.stat().st_size / 6000.0
+
+
+def build_group_cues(
+    segments: list[Segment],
+    chunk_durations: list[float],
+    include_padding: bool,
+) -> tuple[list[dict], float]:
+    """Compute exact [start, end] cues per logical group (word or question)."""
+    cues: list[dict] = []
+    cursor = 0.0
+    current: dict | None = None
+
+    for seg, dur in zip(segments, chunk_durations):
+        pad = (seg.pause_ms / 1000.0) if include_padding else 0.0
+        seg_start = cursor
+        seg_audio_end = cursor + dur
+        seg_slot_end = cursor + dur + pad
+
+        if current is None or current["id"] != seg.group_id:
+            if current is not None:
+                cues.append(current)
+            current = {
+                "id": seg.group_id,
+                "label": seg.group_label,
+                "start": round(seg_start, 3),
+                "end": round(seg_audio_end + min(0.25, pad), 3),
+            }
+        else:
+            current["end"] = round(seg_audio_end + min(0.25, pad), 3)
+
+        cursor = seg_slot_end
+
+    if current is not None:
+        cues.append(current)
+
+    return cues, round(cursor, 3)
 
 
 def get_installed_mac_voices() -> set[str]:
@@ -144,26 +268,25 @@ def pick_mac_voice(tag: str, installed: set[str]) -> str | None:
 
 
 def generate_with_mac_say(
-    clip_name: str,
-    utterances: list[tuple[str, str, int]],
+    block: AudioBlock,
     out_dir: Path,
     rate: int,
-) -> Path:
+) -> tuple[Path, dict]:
     installed = get_installed_mac_voices()
     has_ffmpeg = shutil.which("ffmpeg") is not None
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
         part_files: list[Path] = []
-        for idx, (tag, text, pause_ms) in enumerate(utterances, start=1):
-            voice = pick_mac_voice(tag, installed)
+        durations: list[float] = []
+        for idx, seg in enumerate(block.segments, start=1):
+            voice = pick_mac_voice(seg.voice_tag, installed)
             part_file = tmp_path / f"{idx:04d}.aiff"
-            # Slightly slower for Chinese meaning clarity if needed
-            seg_rate = max(145, rate) if tag == "ZH" else rate
+            seg_rate = max(145, rate) if seg.voice_tag == "ZH" else rate
             cmd = ["say", "-r", str(seg_rate), "-o", str(part_file)]
             if voice:
                 cmd.extend(["-v", voice])
-            cmd.append(f"{text} [[slnc {pause_ms}]]")
+            cmd.append(f"{seg.text} [[slnc {seg.pause_ms}]]")
             subprocess.run(cmd, check=True)
             if not part_file.exists() or part_file.stat().st_size <= 4096:
                 raise RuntimeError(
@@ -171,11 +294,10 @@ def generate_with_mac_say(
                     "Ensure the voice is installed and speechsynthesisd is accessible."
                 )
             part_files.append(part_file)
+            durations.append(probe_duration(part_file))
 
+        out_file = out_dir / f"{block.clip_name}.mp3"
         if has_ffmpeg:
-            out_file = out_dir / f"{clip_name}.mp3"
-            # Re-encode each AIFF to consistent 24kHz mono wav/mp3 via concat filter so sample-rate
-            # differences between English and Chinese macOS voices merge seamlessly
             inputs: list[str] = []
             filter_parts: list[str] = []
             for i, p in enumerate(part_files):
@@ -195,45 +317,38 @@ def generate_with_mac_say(
                     "-c:a",
                     "libmp3lame",
                     "-q:a",
-                    "4",
+                    "3",
                     str(out_file),
                 ],
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
                 check=True,
             )
-            return out_file
+            cues, total_dur = build_group_cues(block.segments, durations, include_padding=False)
+            meta = {"file": out_file.name, "kind": block.kind, "duration": total_dur, "cues": cues}
+            return out_file, meta
 
-        clip_subdir = out_dir / clip_name
-        clip_subdir.mkdir(parents=True, exist_ok=True)
-        for idx, src in enumerate(part_files, start=1):
-            dst = clip_subdir / f"{idx:03d}.m4a"
-            subprocess.run(
-                ["afconvert", "-f", "m4af", "-d", "aac", str(src), str(dst)],
-                check=True,
-            )
-        return clip_subdir
+        raise RuntimeError("ffmpeg is required when using --engine say to merge into MP3.")
 
 
 async def generate_with_edge_tts(
-    clip_name: str,
-    utterances: list[tuple[str, str, int]],
+    block: AudioBlock,
     out_dir: Path,
     rate_pct: str,
-) -> Path:
+) -> tuple[Path, dict]:
     import edge_tts  # type: ignore
 
-    out_file = out_dir / f"{clip_name}.mp3"
+    out_file = out_dir / f"{block.clip_name}.mp3"
     sem = asyncio.Semaphore(4)
 
-    async def fetch_chunk(idx: int, tag: str, text: str, tmp_path: Path) -> Path:
-        voice = EDGE_VOICES.get(tag, EDGE_VOICES["US_F"])
-        seg_rate = "+0%" if tag == "ZH" else rate_pct
+    async def fetch_chunk(idx: int, seg: Segment, tmp_path: Path) -> Path:
+        voice = EDGE_VOICES.get(seg.voice_tag, EDGE_VOICES["US_F"])
+        seg_rate = "+0%" if seg.voice_tag == "ZH" else rate_pct
         chunk = tmp_path / f"{idx:04d}.mp3"
         async with sem:
             for attempt in range(3):
                 try:
-                    communicate = edge_tts.Communicate(text, voice=voice, rate=seg_rate)
+                    communicate = edge_tts.Communicate(seg.text, voice=voice, rate=seg_rate)
                     await communicate.save(str(chunk))
                     if chunk.exists() and chunk.stat().st_size > 256:
                         return chunk
@@ -241,21 +356,20 @@ async def generate_with_edge_tts(
                     if attempt == 2:
                         raise
                     await asyncio.sleep(1.0 * (attempt + 1))
-        raise RuntimeError(f"edge-tts failed to generate audio for segment {idx}: {text!r}")
+        raise RuntimeError(f"edge-tts failed to generate audio for segment {idx}: {seg.text!r}")
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
-        tasks = [
-            fetch_chunk(idx, tag, text, tmp_path)
-            for idx, (tag, text, _pause_ms) in enumerate(utterances, start=1)
-        ]
+        tasks = [fetch_chunk(idx, seg, tmp_path) for idx, seg in enumerate(block.segments, start=1)]
         chunks = list(await asyncio.gather(*tasks))
+        durations = [probe_duration(p) for p in chunks]
 
-        if shutil.which("ffmpeg"):
+        has_ffmpeg = shutil.which("ffmpeg") is not None
+        if has_ffmpeg:
             inputs: list[str] = []
             filter_parts: list[str] = []
-            for i, (p, (_tag, _text, pause_ms)) in enumerate(zip(chunks, utterances)):
-                pad_sec = pause_ms / 1000.0
+            for i, (p, seg) in enumerate(zip(chunks, block.segments)):
+                pad_sec = seg.pause_ms / 1000.0
                 inputs.extend(["-i", str(p)])
                 filter_parts.append(
                     f"[{i}:a]aresample=24000,aformat=channel_layouts=mono,apad=pad_dur={pad_sec:.2f}[a{i}]"
@@ -281,16 +395,39 @@ async def generate_with_edge_tts(
                 stderr=subprocess.DEVNULL,
                 check=True,
             )
+            cues, total_dur = build_group_cues(block.segments, durations, include_padding=True)
         else:
             with out_file.open("wb") as merged:
                 for p in chunks:
                     merged.write(p.read_bytes())
-    return out_file
+            cues, total_dur = build_group_cues(block.segments, durations, include_padding=False)
+
+    meta = {"file": out_file.name, "kind": block.kind, "duration": total_dur, "cues": cues}
+    return out_file, meta
+
+
+def save_timestamps(out_dir: Path, new_entries: dict[str, dict]) -> Path:
+    ts_path = out_dir / "timestamps.json"
+    existing: dict[str, dict] = {}
+    if ts_path.exists():
+        try:
+            existing = json.loads(ts_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            existing = {}
+    existing.update(new_entries)
+    ts_path.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return ts_path
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate TOEIC listening & vocab audio from Markdown.")
+    parser = argparse.ArgumentParser(description="Generate TOEIC listening & vocab audio + timestamps.")
     parser.add_argument("markdown_file", type=Path, help="Markdown file with AUDIO_START or VOCAB_AUDIO_START blocks.")
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=None,
+        help="Base output directory (default: <repo>/docs/audio, creates <out-dir>/<parent_folder>/).",
+    )
     parser.add_argument(
         "--engine",
         choices=["edge-tts", "say"],
@@ -301,7 +438,7 @@ def main() -> int:
         "--rate",
         type=int,
         default=155,
-        help="Speech rate for macOS `say` in words per minute (default: 155, friendly for Stage 1).",
+        help="Speech rate for macOS `say` in words per minute (default: 155).",
     )
     parser.add_argument(
         "--edge-rate",
@@ -321,7 +458,8 @@ def main() -> int:
         return 1
 
     repo_root = Path(__file__).resolve().parent.parent
-    out_dir = repo_root / "audio_cache" / md_path.parent.name
+    base_out = args.out_dir if args.out_dir is not None else (repo_root / "docs" / "audio")
+    out_dir = base_out / md_path.parent.name
     out_dir.mkdir(parents=True, exist_ok=True)
 
     has_edge = importlib.util.find_spec("edge_tts") is not None
@@ -343,13 +481,20 @@ def main() -> int:
         return 1
 
     print(f"Using TTS engine: {engine} | Output directory: {out_dir}")
-    for clip_name, utterances in blocks:
+    ts_updates: dict[str, dict] = {}
+    for block in blocks:
         if engine == "edge-tts":
-            out_path = asyncio.run(generate_with_edge_tts(clip_name, utterances, out_dir, args.edge_rate))
+            out_path, meta = asyncio.run(generate_with_edge_tts(block, out_dir, args.edge_rate))
         else:
-            out_path = generate_with_mac_say(clip_name, utterances, out_dir, args.rate)
-        print(f"  Generated: {out_path} ({len(utterances)} segments)")
+            out_path, meta = generate_with_mac_say(block, out_dir, args.rate)
+        ts_updates[block.clip_name] = meta
+        print(
+            f"  Generated: {out_path.name} ({len(block.segments)} segments, "
+            f"{len(meta['cues'])} cues, {meta['duration']}s)"
+        )
 
+    ts_path = save_timestamps(out_dir, ts_updates)
+    print(f"  Updated timestamps: {ts_path}")
     return 0
 
 

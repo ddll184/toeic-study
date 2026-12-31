@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>2027 TOEIC Study Hub</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icon.svg" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">2027</span>
+        <div>
+          <h1 class="brand-title">TOEIC Study Hub</h1>
+          <p class="brand-sub" id="headerSub">目标 600+ → 730–800</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <select id="weekSelect" class="week-select" aria-label="选择学习周"></select>
+        <button id="exportBtn" class="icon-btn primary-soft" title="复制今日学习战报给 AI">📋 战报</button>
+        <button id="themeBtn" class="icon-btn" title="切换深浅色" aria-label="切换主题">🌓</button>
+      </div>
+    </div>
+    <nav class="desktop-nav" aria-label="主导航">
+      <button class="nav-tab active" data-tab="dashboard">📊 看板</button>
+      <button class="nav-tab" data-tab="vocab">🎧 背词</button>
+      <button class="nav-tab" data-tab="listening">👂 听力</button>
+      <button class="nav-tab" data-tab="practice">✍️ 刷题</button>
+      <button class="nav-tab" data-tab="notes">📕 错题&避坑</button>
+    </nav>
+  </header>
+
+  <main id="appMain" class="container">
+    <div class="loading">正在加载学习数据...</div>
+  </main>
+
+  <!-- Sticky Commute Audio Player -->
+  <section id="audioBar" class="audio-bar hidden" aria-label="音频播放器">
+    <div class="audio-bar-top">
+      <div class="audio-meta">
+        <span id="audioModeTag" class="pill pill-accent">连播</span>
+        <span id="audioTitle" class="audio-title">未加载音频</span>
+      </div>
+      <div class="audio-time" id="audioTime">0:00 / 0:00</div>
+      <button id="audioCloseBtn" class="audio-close" aria-label="关闭播放器">✕</button>
+    </div>
+    <input id="audioSeek" class="audio-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="播放进度" />
+    <div class="audio-controls">
+      <button id="audioBackBtn" class="ctrl-btn" title="后退 5 秒">-5s</button>
+      <button id="audioPlayBtn" class="ctrl-btn ctrl-play" title="播放/暂停">▶ 播放</button>
+      <button id="audioFwdBtn" class="ctrl-btn" title="前进 5 秒">+5s</button>
+      <button id="audioSpeedBtn" class="ctrl-btn" title="切换倍速">1.0x</button>
+      <button id="audioLoopBtn" class="ctrl-btn" title="循环开关">🔁 关</button>
+    </div>
+    <audio id="globalAudio" preload="metadata"></audio>
+  </section>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="底部导航">
+    <button class="mnav-btn active" data-tab="dashboard"><span>📊</span><small>看板</small></button>
+    <button class="mnav-btn" data-tab="vocab"><span>🎧</span><small>背词</small></button>
+    <button class="mnav-btn" data-tab="listening"><span>👂</span><small>听力</small></button>
+    <button class="mnav-btn" data-tab="practice"><span>✍️</span><small>刷题</small></button>
+    <button class="mnav-btn" data-tab="notes"><span>📕</span><small>错题</small></button>
+  </nav>
+
+  <!-- Export Report Modal -->
+  <div id="reportModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="reportModalTitle">📋 今日学习战报（发给 AI 导师自动同步进度）</h3>
+        <button id="closeModalBtn" class="icon-btn">✕</button>
+      </div>
+      <textarea id="reportText" class="report-textarea" readonly></textarea>
+      <div class="modal-foot">
+        <button id="copyReportBtn" class="btn btn-primary">一键复制战报</button>
+        <button id="closeModalBtn2" class="btn btn-ghost">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

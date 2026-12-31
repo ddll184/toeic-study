@@ -1,9 +1,12 @@
-# Generated local audio files (re-creatable via scripts/generate_audio.py)
+# Local scratch audio cache (ignored; published web audio lives in docs/audio/)
 audio_cache/
-*.mp3
 *.wav
 *.aiff
 *.m4a
+
+# Ignore loose mp3 files outside docs/audio/
+*.mp3
+!docs/audio/**/*.mp3
 
 # OS & Editor files
 .DS_Store

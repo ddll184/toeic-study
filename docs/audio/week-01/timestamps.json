@@ -1,0 +1,374 @@
+{
+  "w01_vocab_day1": {
+    "file": "w01_vocab_day1.mp3",
+    "kind": "vocab",
+    "duration": 109.316,
+    "cues": [
+      {
+        "id": "schedule",
+        "label": "schedule",
+        "start": 0.0,
+        "end": 9.962
+      },
+      {
+        "id": "reschedule",
+        "label": "reschedule",
+        "start": 10.862,
+        "end": 21.208
+      },
+      {
+        "id": "postpone",
+        "label": "postpone",
+        "start": 22.108,
+        "end": 32.022
+      },
+      {
+        "id": "cancel",
+        "label": "cancel",
+        "start": 32.922,
+        "end": 42.884
+      },
+      {
+        "id": "agenda",
+        "label": "agenda",
+        "start": 43.784,
+        "end": 53.626
+      },
+      {
+        "id": "attend",
+        "label": "attend",
+        "start": 54.526,
+        "end": 64.272
+      },
+      {
+        "id": "colleague",
+        "label": "colleague",
+        "start": 65.172,
+        "end": 75.134
+      },
+      {
+        "id": "supervisor",
+        "label": "supervisor",
+        "start": 76.034,
+        "end": 86.236
+      },
+      {
+        "id": "department",
+        "label": "department",
+        "start": 87.136,
+        "end": 97.194
+      },
+      {
+        "id": "available",
+        "label": "available",
+        "start": 98.094,
+        "end": 108.416
+      }
+    ]
+  },
+  "w01_vocab_day2": {
+    "file": "w01_vocab_day2.mp3",
+    "kind": "vocab",
+    "duration": 110.084,
+    "cues": [
+      {
+        "id": "confirm",
+        "label": "confirm",
+        "start": 0.0,
+        "end": 10.01
+      },
+      {
+        "id": "notify",
+        "label": "notify",
+        "start": 10.91,
+        "end": 21.304
+      },
+      {
+        "id": "deadline",
+        "label": "deadline",
+        "start": 22.204,
+        "end": 31.83
+      },
+      {
+        "id": "submit",
+        "label": "submit",
+        "start": 32.73,
+        "end": 42.452
+      },
+      {
+        "id": "approve",
+        "label": "approve",
+        "start": 43.352,
+        "end": 53.17
+      },
+      {
+        "id": "revise",
+        "label": "revise",
+        "start": 54.07,
+        "end": 64.032
+      },
+      {
+        "id": "mandatory",
+        "label": "mandatory",
+        "start": 64.932,
+        "end": 75.638
+      },
+      {
+        "id": "participant",
+        "label": "participant",
+        "start": 76.538,
+        "end": 86.716
+      },
+      {
+        "id": "conference",
+        "label": "conference",
+        "start": 87.616,
+        "end": 97.602
+      },
+      {
+        "id": "claim",
+        "label": "claim",
+        "start": 98.502,
+        "end": 109.184
+      }
+    ]
+  },
+  "w01_vocab_day3": {
+    "file": "w01_vocab_day3.mp3",
+    "kind": "vocab",
+    "duration": 111.644,
+    "cues": [
+      {
+        "id": "facility",
+        "label": "facility",
+        "start": 0.0,
+        "end": 11.066
+      },
+      {
+        "id": "maintenance",
+        "label": "maintenance",
+        "start": 11.966,
+        "end": 22.24
+      },
+      {
+        "id": "inspect",
+        "label": "inspect",
+        "start": 23.14,
+        "end": 33.054
+      },
+      {
+        "id": "malfunction",
+        "label": "malfunction",
+        "start": 33.954,
+        "end": 44.276
+      },
+      {
+        "id": "equipment",
+        "label": "equipment",
+        "start": 45.176,
+        "end": 55.186
+      },
+      {
+        "id": "procedure",
+        "label": "procedure",
+        "start": 56.086,
+        "end": 66.36
+      },
+      {
+        "id": "implement",
+        "label": "implement",
+        "start": 67.26,
+        "end": 77.486
+      },
+      {
+        "id": "temporary",
+        "label": "temporary",
+        "start": 78.386,
+        "end": 88.612
+      },
+      {
+        "id": "reliable",
+        "label": "reliable",
+        "start": 89.512,
+        "end": 99.594
+      },
+      {
+        "id": "handle",
+        "label": "handle",
+        "start": 100.494,
+        "end": 110.744
+      }
+    ]
+  },
+  "w01_vocab_day4": {
+    "file": "w01_vocab_day4.mp3",
+    "kind": "vocab",
+    "duration": 111.692,
+    "cues": [
+      {
+        "id": "warranty",
+        "label": "warranty",
+        "start": 0.0,
+        "end": 10.058
+      },
+      {
+        "id": "complimentary",
+        "label": "complimentary",
+        "start": 10.958,
+        "end": 21.592
+      },
+      {
+        "id": "inconvenience",
+        "label": "inconvenience",
+        "start": 22.492,
+        "end": 33.798
+      },
+      {
+        "id": "cooperation",
+        "label": "cooperation",
+        "start": 34.698,
+        "end": 45.452
+      },
+      {
+        "id": "staff",
+        "label": "staff",
+        "start": 46.352,
+        "end": 55.906
+      },
+      {
+        "id": "budget",
+        "label": "budget",
+        "start": 56.806,
+        "end": 66.672
+      },
+      {
+        "id": "expense",
+        "label": "expense",
+        "start": 67.572,
+        "end": 78.086
+      },
+      {
+        "id": "promptly",
+        "label": "promptly",
+        "start": 78.986,
+        "end": 89.188
+      },
+      {
+        "id": "prior-to",
+        "label": "prior to",
+        "start": 90.088,
+        "end": 100.074
+      },
+      {
+        "id": "efficient",
+        "label": "efficient",
+        "start": 100.974,
+        "end": 110.792
+      }
+    ]
+  },
+  "w01_part1": {
+    "file": "w01_part1.mp3",
+    "kind": "listening",
+    "duration": 30.954,
+    "cues": [
+      {
+        "id": "q1",
+        "label": "Question 1",
+        "start": 0.0,
+        "end": 4.57
+      },
+      {
+        "id": "q2",
+        "label": "Question 2",
+        "start": 5.72,
+        "end": 11.154
+      },
+      {
+        "id": "q3",
+        "label": "Question 3",
+        "start": 12.304,
+        "end": 18.002
+      },
+      {
+        "id": "q4",
+        "label": "Question 4",
+        "start": 19.152,
+        "end": 23.746
+      },
+      {
+        "id": "q5",
+        "label": "Question 5",
+        "start": 24.896,
+        "end": 30.354
+      }
+    ]
+  },
+  "w01_part2": {
+    "file": "w01_part2.mp3",
+    "kind": "listening",
+    "duration": 207.958,
+    "cues": [
+      {
+        "id": "q1",
+        "label": "Question 1",
+        "start": 0.0,
+        "end": 19.768
+      },
+      {
+        "id": "q2",
+        "label": "Question 2",
+        "start": 20.918,
+        "end": 40.374
+      },
+      {
+        "id": "q3",
+        "label": "Question 3",
+        "start": 41.524,
+        "end": 60.116
+      },
+      {
+        "id": "q4",
+        "label": "Question 4",
+        "start": 61.266,
+        "end": 82.114
+      },
+      {
+        "id": "q5",
+        "label": "Question 5",
+        "start": 83.264,
+        "end": 101.544
+      },
+      {
+        "id": "q6",
+        "label": "Question 6",
+        "start": 102.694,
+        "end": 122.918
+      },
+      {
+        "id": "q7",
+        "label": "Question 7",
+        "start": 124.068,
+        "end": 143.86
+      },
+      {
+        "id": "q8",
+        "label": "Question 8",
+        "start": 145.01,
+        "end": 165.474
+      },
+      {
+        "id": "q9",
+        "label": "Question 9",
+        "start": 166.624,
+        "end": 186.2
+      },
+      {
+        "id": "q10",
+        "label": "Question 10",
+        "start": 187.35,
+        "end": 207.358
+      }
+    ]
+  }
+}

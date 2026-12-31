@@ -156,3 +156,30 @@
    - (B) If the customer does not have Internet access
    - (C) If error code E-12 still appears after the firmware update
    - (D) If the installation takes longer than five minutes
+
+<!-- ANSWERS_JSON: part2
+{
+  "1": {"answer": "B", "explain": "听前3词 When is... 问时间，直接锁定 At two thirty this afternoon。A 是地点，C 是 Yes/No 干扰。"},
+  "2": {"answer": "A", "explain": "Who is in charge of... 问负责人，直接选人名 Mr. Sato in the procurement office。"},
+  "3": {"answer": "B", "explain": "Where can I find... 问位置，选 shared folder（共享文件夹）。"},
+  "4": {"answer": "A", "explain": "Did you notify... 一般疑问句，A 用 Yes + sent an email 直接呼应 notify。"},
+  "5": {"answer": "B", "explain": "Why was... 问原因，B 说明主技术员请病假（TOEIC Part 2 回答 Why 常不带 Because！）。"},
+  "6": {"answer": "B", "explain": "Could you approve... 礼貌请求，B 用 Certainly 答应并说明午饭后看。"},
+  "7": {"answer": "A", "explain": "How often... 问频率，锁定 once every two weeks（每两周一次）。"},
+  "8": {"answer": "A", "explain": "高频间接回答：问 3 点有没有空，答“其实我到 3 点半都在见客户”（隐含拒绝）。"},
+  "9": {"answer": "B", "explain": "选择疑问句（A or B）绝不能用 Yes/No 回答！B 选了等最后一个 bug 修好（即 postpone）。"},
+  "10": {"answer": "B", "explain": "否定疑问句 Haven't you submitted...，B 间接回应“正在补最后一项测试结果”。"}
+}
+-->
+
+<!-- ANSWERS_JSON: part7
+{
+  "1": {"answer": "B", "explain": "原文第1段：closed for repaving and sensor-gate upgrades → 同义替换为 resurface the lot and upgrade its entry gates。"},
+  "2": {"answer": "C", "explain": "原文第2段：complimentary shuttle bus (= free of charge)，运行时间 7:00-9:30 A.M. & 5:00-8:00 P.M. (= commuting hours)。"},
+  "3": {"answer": "B", "explain": "原文第3段：register at the front security desk prior to January 29 (= sign up before Jan 29)。"},
+  "4": {"answer": "B", "explain": "标题明确为 Customer Bulletin — AutoLink Diagnostic Scanner Model X200，面向该诊断仪用户。"},
+  "5": {"answer": "C", "explain": "原文第1段：Under certain low-temperature conditions, fail to save error logs (= not store error logs in cold environments)。"},
+  "6": {"answer": "B", "explain": "原文第3段：request a complimentary pre-loaded USB update drive by filling out the online form before March 31。"},
+  "7": {"answer": "C", "explain": "原文最后一句：If your scanner continues to display error code E-12 after updating... arrange a free replacement unit。"}
+}
+-->

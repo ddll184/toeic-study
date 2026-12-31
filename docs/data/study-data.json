@@ -1,0 +1,2182 @@
+{
+  "generatedAt": "2026-12-31T16:14:54",
+  "dashboard": {
+    "lastUpdated": "2026-12-31",
+    "metrics": {
+      "当前阶段": "阶段一：唤醒与打底期（Week 1 Day 1 就绪）",
+      "当前基准分": "校准基准 400–450（摸底 15/27 含部分蒙对；核心瓶颈：词量遗忘 + 不会读/受日语发音干扰）",
+      "累计有效学时": "1.0 h",
+      "本周学时": "1.0 h",
+      "已掌握核心词汇": "0 词（含蒙对不计入，Week 1 起通过听音+认义双过关计数）",
+      "待复习错题数": "9 组（M-001 ~ M-009）"
+    },
+    "milestones": [
+      {
+        "done": true,
+        "text": "2027-01 初：完成 15 分钟快速摸底自测（practice/diagnostic/2027-01-baseline-test.md），确定初始薄弱项（15/27，阅读骨架稳，听力与介词/形近词为首要提分点）"
+      },
+      {
+        "done": false,
+        "text": "2027-03 底：阶段一收官 + 首次完整模考，达到 550+"
+      },
+      {
+        "done": false,
+        "text": "2027-04/05：在 IIBC 官网完成 6–7 月正式考试报名 + 购入第 1 本日本官方题集"
+      },
+      {
+        "done": false,
+        "text": "2027-06/07：第 1 次正式 TOEIC L&R 考试 — 目标 600–650+"
+      },
+      {
+        "done": false,
+        "text": "2027-08：根据首考成绩单（Abilities Measured）制定阶段三提分方案"
+      },
+      {
+        "done": false,
+        "text": "2027-10 底：阶段三收官模考稳定 720–760"
+      },
+      {
+        "done": false,
+        "text": "2027-11/12：第 2 次正式 TOEIC L&R 考试 — 目标 730–800"
+      }
+    ],
+    "scores": [
+      {
+        "date": "2026-12-31",
+        "type": "estimate",
+        "material": "initial-self-assessment",
+        "listening_score": "225",
+        "reading_score": "225",
+        "total_score": "450",
+        "part1_acc": "",
+        "part2_acc": "",
+        "part3_acc": "",
+        "part4_acc": "",
+        "part5_acc": "",
+        "part6_acc": "",
+        "part7_acc": "",
+        "notes": "Initial baseline estimate before diagnostic test"
+      },
+      {
+        "date": "2026-12-31",
+        "type": "diagnostic",
+        "material": "2027-01-baseline-test",
+        "listening_score": "170",
+        "reading_score": "255",
+        "total_score": "425",
+        "part1_acc": "",
+        "part2_acc": "",
+        "part3_acc": "",
+        "part4_acc": "",
+        "part5_acc": "62.5%",
+        "part6_acc": "25.0%",
+        "part7_acc": "80.0%",
+        "notes": "Calibrated after user feedback: 15/27 included guesses; weak vocab & pronunciation affected by Japanese Katakana; switching to audio-first 10 words/day strategy"
+      }
+    ]
+  },
+  "weeks": [
+    {
+      "id": "week-01",
+      "title": "Week 1 学习计划：去カタカナ纠音 + 40 词听音过关",
+      "days": [
+        {
+          "heading": "Day 1（周一 · 约 35 min）— Day 1 音频 10 词 + 词性秒杀 5 题",
+          "tasks": [
+            {
+              "done": false,
+              "text": "通勤听音（15m）：循环播放 w01_vocab_day1.mp3（10 个词，单轮仅 ~1.5 分钟），先听 3 遍再小声跟读，重点纠正 schedule / colleague 的カタカナ音。"
+            },
+            {
+              "done": false,
+              "text": "晚间互动（20m）：看 vocab-and-grammar.md 的语法微课《词性秒杀 4 步法》，对 AI 说「Day 1 打卡」，完成 10 词快测 + Part 5 第 1–5 题。"
+            }
+          ]
+        },
+        {
+          "heading": "Day 2（周二 · 约 35 min）— Day 2 音频 10 词 + Part 1/2 听音初体验",
+          "tasks": [
+            {
+              "done": false,
+              "text": "通勤听音（15m）：复习 w01_vocab_day1.mp3（1 遍）+ 听 w01_vocab_day2.mp3（10 个词，循环 4–5 遍并跟读）。"
+            },
+            {
+              "done": false,
+              "text": "晚间互动（20m）：盲听 w01_part1.mp3（5 句）+ w01_part2.mp3（1–5 题），对照 reading-listening.md 标出听漏的连读，大声跟读 3 遍。"
+            }
+          ]
+        },
+        {
+          "heading": "Day 3（周三 · 约 35 min）— Day 3 音频 10 词 + Part 5 练习 6–10 题",
+          "tasks": [
+            {
+              "done": false,
+              "text": "通勤听音（15m）：听 w01_vocab_day3.mp3（10 个词，重点攻克摸底踩坑词 warranty / malfunction / handle）。"
+            },
+            {
+              "done": false,
+              "text": "晚间互动（20m）：做 vocab-and-grammar.md 的 Part 5 第 6–10 题 + 找 AI 复测摸底错题 M-001 ~ M-009（D+3 复习）。"
+            }
+          ]
+        },
+        {
+          "heading": "Day 4（周四 · 约 35 min）— Day 4 音频 10 词 + Part 2 (6–10)",
+          "tasks": [
+            {
+              "done": false,
+              "text": "通勤听音（15m）：听 w01_vocab_day4.mp3（10 个词，含摸底错词 complimentary / inconvenience / prior to）。"
+            },
+            {
+              "done": false,
+              "text": "晚间互动（20m）：盲听 w01_part2.mp3（6–10 题）并跟读 + 精读 reading-listening.md 的 Part 7 Passage 1（3 题）。"
+            }
+          ]
+        },
+        {
+          "heading": "Day 5（周五 · 约 35 min）— 本周 40 词不加新词，纯复盘巩固！",
+          "tasks": [
+            {
+              "done": false,
+              "text": "通勤听音（15m）：把 Day 1–Day 4 的 40 词音频连播一遍，检查还有哪几个词听音反应慢。"
+            },
+            {
+              "done": false,
+              "text": "晚间互动（20m）：找 AI 进行 Week 1 40 词听音/认义总抽测 + 清零本周错题本。"
+            }
+          ]
+        },
+        {
+          "heading": "Day 6（周六 · 约 1.5 h）— 周末深度学习（影子跟读 + Passage 2）",
+          "tasks": [
+            {
+              "done": false,
+              "text": "听力跟读（45m）：将 w01_part1.mp3 和 w01_part2.mp3 逐句跟读（Shadowing），模仿英语的轻重音起伏，摆脱平调カタカナ感。"
+            },
+            {
+              "done": false,
+              "text": "阅读精练（30m）：完成 reading-listening.md 的 Part 7 Passage 2（4 题），边读边在心里读出本周学过的核心词发音。"
+            },
+            {
+              "done": false,
+              "text": "AI 批改（15m）：提交答案给 AI 批改并记录错题。"
+            }
+          ]
+        },
+        {
+          "heading": "Day 7（周日 · 约 1.5 h）— 本周验收 + 周复盘 + 生成 Week 2",
+          "tasks": [
+            {
+              "done": false,
+              "text": "总复习（45m）：盲听 40 词音频检验反应速度 + 重做本周全部错题（含摸底 D+7 复习）。"
+            },
+            {
+              "done": false,
+              "text": "周复盘与同步（30m）：对 AI 说「Week 1 周复盘」，更新看板、生成 Week 2 学习包与音频，并 git commit & push。"
+            }
+          ]
+        }
+      ],
+      "vocabBatches": [
+        {
+          "id": "w01_vocab_day1",
+          "title": "Day 1（10 词 · 音频 `w01_vocab_day1.mp3`）：会议与日程",
+          "audio": "audio/week-01/w01_vocab_day1.mp3",
+          "duration": 109.316,
+          "words": [
+            {
+              "num": 1,
+              "id": "schedule",
+              "word": "schedule",
+              "ipa": "/ˈskedʒ.uːl/",
+              "stress": "**SKEJ**-ool（英 **SHED**-yool）",
+              "meaning": "n. 日程；v. 安排",
+              "note": "`be scheduled to start` ⚠️ 别读成 5 拍的 スケジュール！英语只有 **2 拍**",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "schedule",
+                "label": "schedule",
+                "start": 0.0,
+                "end": 9.962
+              }
+            },
+            {
+              "num": 2,
+              "id": "reschedule",
+              "word": "reschedule",
+              "ipa": "/ˌriːˈskedʒ.uːl/",
+              "stress": "ree-**SKEJ**-ool",
+              "meaning": "v. 改期、重新安排",
+              "note": "`reschedule the meeting` (`re-` = 重新)",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "reschedule",
+                "label": "reschedule",
+                "start": 10.862,
+                "end": 21.208
+              }
+            },
+            {
+              "num": 3,
+              "id": "postpone",
+              "word": "postpone",
+              "ipa": "/poʊstˈpoʊn/",
+              "stress": "pohst-**POHN**",
+              "meaning": "v. 推迟、延期",
+              "note": "`postpone the event` (= `put off`，重音在后面!)",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "postpone",
+                "label": "postpone",
+                "start": 22.108,
+                "end": 32.022
+              }
+            },
+            {
+              "num": 4,
+              "id": "cancel",
+              "word": "cancel",
+              "ipa": "/ˈkæn.səl/",
+              "stress": "**KAN**-suhl",
+              "meaning": "v. 取消",
+              "note": "`cancel a reservation` ⚠️ 别读 キャンセル(4拍)，英语 2 拍",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "cancel",
+                "label": "cancel",
+                "start": 32.922,
+                "end": 42.884
+              }
+            },
+            {
+              "num": 5,
+              "id": "agenda",
+              "word": "agenda",
+              "ipa": "/əˈdʒen.də/",
+              "stress": "uh-**JEN**-duh",
+              "meaning": "n. 会议议程",
+              "note": "`on the agenda`（重音在中间 JEN）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "agenda",
+                "label": "agenda",
+                "start": 43.784,
+                "end": 53.626
+              }
+            },
+            {
+              "num": 6,
+              "id": "attend",
+              "word": "attend",
+              "ipa": "/əˈtend/",
+              "stress": "uh-**TEND**",
+              "meaning": "v. 出席、参加",
+              "note": "`attend a seminar`（及物动词，后面不加 `to`）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "attend",
+                "label": "attend",
+                "start": 54.526,
+                "end": 64.272
+              }
+            },
+            {
+              "num": 7,
+              "id": "colleague",
+              "word": "colleague",
+              "ipa": "/ˈkɑː.liːɡ/",
+              "stress": "**KAA**-leeg",
+              "meaning": "n. 同事",
+              "note": "`my colleague` ⚠️ 只有 2 拍，别和 `college`(大学) 混",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "colleague",
+                "label": "colleague",
+                "start": 65.172,
+                "end": 75.134
+              }
+            },
+            {
+              "num": 8,
+              "id": "supervisor",
+              "word": "supervisor",
+              "ipa": "/ˈsuː.pər.vaɪ.zər/",
+              "stress": "**SOO**-per-vy-zer",
+              "meaning": "n. 主管、上司",
+              "note": "`ask your supervisor`（重音在最前面 SOO）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "supervisor",
+                "label": "supervisor",
+                "start": 76.034,
+                "end": 86.236
+              }
+            },
+            {
+              "num": 9,
+              "id": "department",
+              "word": "department",
+              "ipa": "/dɪˈpɑːrt.mənt/",
+              "stress": "di-**PART**-muhnt",
+              "meaning": "n. 部门",
+              "note": "`engineering department`（重音在 PART）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "department",
+                "label": "department",
+                "start": 87.136,
+                "end": 97.194
+              }
+            },
+            {
+              "num": 10,
+              "id": "available",
+              "word": "available",
+              "ipa": "/əˈveɪ.lə.bəl/",
+              "stress": "uh-**VAY**-luh-buhl",
+              "meaning": "adj. 有空的；可用的",
+              "note": "`be available tomorrow`（重音在 VAY）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "available",
+                "label": "available",
+                "start": 98.094,
+                "end": 108.416
+              }
+            }
+          ]
+        },
+        {
+          "id": "w01_vocab_day2",
+          "title": "Day 2（10 词 · 音频 `w01_vocab_day2.mp3`）：确认、提交与审批",
+          "audio": "audio/week-01/w01_vocab_day2.mp3",
+          "duration": 110.084,
+          "words": [
+            {
+              "num": 11,
+              "id": "confirm",
+              "word": "confirm",
+              "ipa": "/kənˈfɜːrm/",
+              "stress": "kuhn-**FURM**",
+              "meaning": "v. 确认、证实",
+              "note": "`confirm an appointment`（重音在后 FURM）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "confirm",
+                "label": "confirm",
+                "start": 0.0,
+                "end": 10.01
+              }
+            },
+            {
+              "num": 12,
+              "id": "notify",
+              "word": "notify",
+              "ipa": "/ˈnoʊ.tɪ.faɪ/",
+              "stress": "**NOH**-ti-fy",
+              "meaning": "v. 正式通知",
+              "note": "`notify us of any changes`（`notify A of B`）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "notify",
+                "label": "notify",
+                "start": 10.91,
+                "end": 21.304
+              }
+            },
+            {
+              "num": 13,
+              "id": "deadline",
+              "word": "deadline",
+              "ipa": "/ˈded.laɪn/",
+              "stress": "**DED**-lyne",
+              "meaning": "n. 截止日期",
+              "note": "`meet a deadline`（赶上截止期）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "deadline",
+                "label": "deadline",
+                "start": 22.204,
+                "end": 31.83
+              }
+            },
+            {
+              "num": 14,
+              "id": "submit",
+              "word": "submit",
+              "ipa": "/səbˈmɪt/",
+              "stress": "suhb-**MIT**",
+              "meaning": "v. 提交",
+              "note": "`submit a report`（重音在后 MIT）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "submit",
+                "label": "submit",
+                "start": 32.73,
+                "end": 42.452
+              }
+            },
+            {
+              "num": 15,
+              "id": "approve",
+              "word": "approve",
+              "ipa": "/əˈpruːv/",
+              "stress": "uh-**PROOV**",
+              "meaning": "v. 批准、赞成",
+              "note": "`approve a budget`（名词 `approval`）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "approve",
+                "label": "approve",
+                "start": 43.352,
+                "end": 53.17
+              }
+            },
+            {
+              "num": 16,
+              "id": "revise",
+              "word": "revise",
+              "ipa": "/rɪˈvaɪz/",
+              "stress": "ri-**VYZ**",
+              "meaning": "v. 修订、修改",
+              "note": "`a revised schedule` ⚠️ 摸底坑：`re-vise`(修订) ≠ `re-vive`(复活)",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "revise",
+                "label": "revise",
+                "start": 54.07,
+                "end": 64.032
+              }
+            },
+            {
+              "num": 17,
+              "id": "mandatory",
+              "word": "mandatory",
+              "ipa": "/ˈmæn.də.tɔːr.i/",
+              "stress": "**MAN**-duh-tor-ee",
+              "meaning": "adj. 强制的、必须的",
+              "note": "`mandatory safety training` (= `required`)",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "mandatory",
+                "label": "mandatory",
+                "start": 64.932,
+                "end": 75.638
+              }
+            },
+            {
+              "num": 18,
+              "id": "participant",
+              "word": "participant",
+              "ipa": "/pɑːrˈtɪs.ə.pənt/",
+              "stress": "par-**TIS**-uh-puhnt",
+              "meaning": "n. 参与者",
+              "note": "`conference participants`（重音在 TIS）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "participant",
+                "label": "participant",
+                "start": 76.538,
+                "end": 86.716
+              }
+            },
+            {
+              "num": 19,
+              "id": "conference",
+              "word": "conference",
+              "ipa": "/ˈkɑːn.fər.əns/",
+              "stress": "**KON**-fer-uhns",
+              "meaning": "n. 正式大会",
+              "note": "`annual conference` ⚠️ 别读 4 拍 カンファレンス",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "conference",
+                "label": "conference",
+                "start": 87.616,
+                "end": 97.602
+              }
+            },
+            {
+              "num": 20,
+              "id": "claim",
+              "word": "claim",
+              "ipa": "/kleɪm/",
+              "stress": "**KLAYM**",
+              "meaning": "n./v. 认领；索赔；声称",
+              "note": "`baggage claim` ⚠️ 摸底日语坑：≠ クレーム(投诉是 `complaint`)",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "claim",
+                "label": "claim",
+                "start": 98.502,
+                "end": 109.184
+              }
+            }
+          ]
+        },
+        {
+          "id": "w01_vocab_day3",
+          "title": "Day 3（10 词 · 音频 `w01_vocab_day3.mp3`）：工程、设施与维护",
+          "audio": "audio/week-01/w01_vocab_day3.mp3",
+          "duration": 111.644,
+          "words": [
+            {
+              "num": 21,
+              "id": "facility",
+              "word": "facility",
+              "ipa": "/fəˈsɪl.ə.ti/",
+              "stress": "fuh-**SIL**-uh-tee",
+              "meaning": "n. 设施；工厂/实验室",
+              "note": "`testing facility`（重音在 SIL）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "facility",
+                "label": "facility",
+                "start": 0.0,
+                "end": 11.066
+              }
+            },
+            {
+              "num": 22,
+              "id": "maintenance",
+              "word": "maintenance",
+              "ipa": "/ˈmeɪn.tən.əns/",
+              "stress": "**MAYN**-tuh-nuhns",
+              "meaning": "n. 维护、保养",
+              "note": "`scheduled maintenance` ⚠️ 不是 メンテナンス(5拍)，英语 3 拍！",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "maintenance",
+                "label": "maintenance",
+                "start": 11.966,
+                "end": 22.24
+              }
+            },
+            {
+              "num": 23,
+              "id": "inspect",
+              "word": "inspect",
+              "ipa": "/ɪnˈspekt/",
+              "stress": "in-**SPEKT**",
+              "meaning": "v. 检查、检验",
+              "note": "`inspect the vehicle`（名词 `inspection`）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "inspect",
+                "label": "inspect",
+                "start": 23.14,
+                "end": 33.054
+              }
+            },
+            {
+              "num": 24,
+              "id": "malfunction",
+              "word": "malfunction",
+              "ipa": "/ˌmælˈfʌŋk.ʃən/",
+              "stress": "mal-**FUNK**-shuhn",
+              "meaning": "n./v. 故障、失灵",
+              "note": "`software malfunction` ⚠️ 摸底坑：`mal-`(坏)+`function`(功能) ≠ `manual`",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "malfunction",
+                "label": "malfunction",
+                "start": 33.954,
+                "end": 44.276
+              }
+            },
+            {
+              "num": 25,
+              "id": "equipment",
+              "word": "equipment",
+              "ipa": "/ɪˈkwɪp.mənt/",
+              "stress": "i-**KWIP**-muhnt",
+              "meaning": "n. 设备（不可数！）",
+              "note": "`testing equipment`（永远不加 `s`）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "equipment",
+                "label": "equipment",
+                "start": 45.176,
+                "end": 55.186
+              }
+            },
+            {
+              "num": 26,
+              "id": "procedure",
+              "word": "procedure",
+              "ipa": "/prəˈsiː.dʒər/",
+              "stress": "pruh-**SEE**-jer",
+              "meaning": "n. 流程、步骤",
+              "note": "`safety procedure`（重音在 SEE）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "procedure",
+                "label": "procedure",
+                "start": 56.086,
+                "end": 66.36
+              }
+            },
+            {
+              "num": 27,
+              "id": "implement",
+              "word": "implement",
+              "ipa": "/ˈɪm.plə.ment/",
+              "stress": "**IM**-pluh-ment",
+              "meaning": "v. 实施、执行",
+              "note": "`implement a new policy`",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "implement",
+                "label": "implement",
+                "start": 67.26,
+                "end": 77.486
+              }
+            },
+            {
+              "num": 28,
+              "id": "temporary",
+              "word": "temporary",
+              "ipa": "/ˈtem.pə.rer.i/",
+              "stress": "**TEM**-puh-rer-ee",
+              "meaning": "adj. 临时的",
+              "note": "`temporary access`（副词 `temporarily`）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "temporary",
+                "label": "temporary",
+                "start": 78.386,
+                "end": 88.612
+              }
+            },
+            {
+              "num": 29,
+              "id": "reliable",
+              "word": "reliable",
+              "ipa": "/rɪˈlaɪ.ə.bəl/",
+              "stress": "ri-**LY**-uh-buhl",
+              "meaning": "adj. 可靠的",
+              "note": "`a reliable system`（重音在 LY）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "reliable",
+                "label": "reliable",
+                "start": 89.512,
+                "end": 99.594
+              }
+            },
+            {
+              "num": 30,
+              "id": "handle",
+              "word": "handle",
+              "ipa": "/ˈhæn.dəl/",
+              "stress": "**HAN**-duhl",
+              "meaning": "v. 处理、应对",
+              "note": "`handle customer inquiries` ⚠️ 日语坑：方向盘是 `steering wheel`",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "handle",
+                "label": "handle",
+                "start": 100.494,
+                "end": 110.744
+              }
+            }
+          ]
+        },
+        {
+          "id": "w01_vocab_day4",
+          "title": "Day 4（10 词 · 音频 `w01_vocab_day4.mp3`）：邮件、费用与摸底复仇词",
+          "audio": "audio/week-01/w01_vocab_day4.mp3",
+          "duration": 111.692,
+          "words": [
+            {
+              "num": 31,
+              "id": "warranty",
+              "word": "warranty",
+              "ipa": "/ˈwɔːr.ən.ti/",
+              "stress": "**WAW**-ruhn-tee",
+              "meaning": "n. 保修、质保",
+              "note": "`under warranty` ⚠️ 摸底坑：≠ `warning`(警告)，别读 ワランティ",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "warranty",
+                "label": "warranty",
+                "start": 0.0,
+                "end": 10.058
+              }
+            },
+            {
+              "num": 32,
+              "id": "complimentary",
+              "word": "complimentary",
+              "ipa": "/ˌkɑːm.pləˈmen.tər.i/",
+              "stress": "kom-pluh-**MEN**-tuh-ree",
+              "meaning": "adj. 免费赠送的",
+              "note": "`complimentary shuttle` ⚠️ 摸底坑：≠ `complicated`(复杂的)",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "complimentary",
+                "label": "complimentary",
+                "start": 10.958,
+                "end": 21.592
+              }
+            },
+            {
+              "num": 33,
+              "id": "inconvenience",
+              "word": "inconvenience",
+              "ipa": "/ˌɪn.kənˈviːn.jəns/",
+              "stress": "in-kuhn-**VEEN**-yuhns",
+              "meaning": "n. 不便",
+              "note": "`apologize for any inconvenience` ⚠️ 摸底 #22 复仇词！",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "inconvenience",
+                "label": "inconvenience",
+                "start": 22.492,
+                "end": 33.798
+              }
+            },
+            {
+              "num": 34,
+              "id": "cooperation",
+              "word": "cooperation",
+              "ipa": "/koʊˌɑː.pəˈreɪ.ʃən/",
+              "stress": "koh-op-uh-**RAY**-shuhn",
+              "meaning": "n. 合作、配合",
+              "note": "`appreciate your cooperation`（重音在 RAY）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "cooperation",
+                "label": "cooperation",
+                "start": 34.698,
+                "end": 45.452
+              }
+            },
+            {
+              "num": 35,
+              "id": "staff",
+              "word": "staff",
+              "ipa": "/stæf/",
+              "stress": "**STAF**",
+              "meaning": "n. 全体员工（不可数）",
+              "note": "`a staff member` ⚠️ 别说 `a staff`（日语 スタッフ 坑）",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "staff",
+                "label": "staff",
+                "start": 46.352,
+                "end": 55.906
+              }
+            },
+            {
+              "num": 36,
+              "id": "budget",
+              "word": "budget",
+              "ipa": "/ˈbʌdʒ.ɪt/",
+              "stress": "**BUJ**-it",
+              "meaning": "n. 预算",
+              "note": "`within budget` ⚠️ 只有 2 拍，不是 バジェット(4拍)",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "budget",
+                "label": "budget",
+                "start": 56.806,
+                "end": 66.672
+              }
+            },
+            {
+              "num": 37,
+              "id": "expense",
+              "word": "expense",
+              "ipa": "/ɪkˈspens/",
+              "stress": "ik-**SPENS**",
+              "meaning": "n. 费用、开支",
+              "note": "`travel expenses`（重音在后 SPENS）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "expense",
+                "label": "expense",
+                "start": 67.572,
+                "end": 78.086
+              }
+            },
+            {
+              "num": 38,
+              "id": "promptly",
+              "word": "promptly",
+              "ipa": "/ˈprɑːmpt.li/",
+              "stress": "**PROMPT**-lee",
+              "meaning": "adv. 迅速地、准时地",
+              "note": "`respond promptly` (= `immediately`)",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "promptly",
+                "label": "promptly",
+                "start": 78.986,
+                "end": 89.188
+              }
+            },
+            {
+              "num": 39,
+              "id": "prior-to",
+              "word": "prior to",
+              "ipa": "/ˈpraɪ.ər tuː/",
+              "stress": "**PRY**-er too",
+              "meaning": "prep. 在…之前",
+              "note": "`prior to entering` ⚠️ 摸底 #13 复仇词！后接名词/V-ing",
+              "hasJpTrap": true,
+              "cue": {
+                "id": "prior-to",
+                "label": "prior to",
+                "start": 90.088,
+                "end": 100.074
+              }
+            },
+            {
+              "num": 40,
+              "id": "efficient",
+              "word": "efficient",
+              "ipa": "/ɪˈfɪʃ.ənt/",
+              "stress": "i-**FISH**-uhnt",
+              "meaning": "adj. 高效的",
+              "note": "`more efficient`（副词 `efficiently`）",
+              "hasJpTrap": false,
+              "cue": {
+                "id": "efficient",
+                "label": "efficient",
+                "start": 100.974,
+                "end": 110.792
+              }
+            }
+          ]
+        }
+      ],
+      "part5": [
+        {
+          "num": 1,
+          "stem": "All engineers must obtain written ______ from their department manager before ordering external tools.",
+          "options": [
+            {
+              "key": "A",
+              "text": "approve"
+            },
+            {
+              "key": "B",
+              "text": "approval"
+            },
+            {
+              "key": "C",
+              "text": "approved"
+            },
+            {
+              "key": "D",
+              "text": "approving"
+            }
+          ],
+          "answer": "B",
+          "explain": "空格前有动词 obtain 和形容词 written，后接介词 from，缺名词作宾语 → approval（书面批准）。"
+        },
+        {
+          "num": 2,
+          "stem": "The Yokohama R&D center has implemented a ______ procedure for verifying sensor accuracy.",
+          "options": [
+            {
+              "key": "A",
+              "text": "rely"
+            },
+            {
+              "key": "B",
+              "text": "reliably"
+            },
+            {
+              "key": "C",
+              "text": "reliable"
+            },
+            {
+              "key": "D",
+              "text": "reliability"
+            }
+          ],
+          "answer": "C",
+          "explain": "槽位结构 a + ____ + 名词(procedure)，填形容词 → reliable（可靠的流程）。"
+        },
+        {
+          "num": 3,
+          "stem": "Please submit your monthly expense reports ______ so that accounting can process them by Friday.",
+          "options": [
+            {
+              "key": "A",
+              "text": "prompt"
+            },
+            {
+              "key": "B",
+              "text": "promptly"
+            },
+            {
+              "key": "C",
+              "text": "promptness"
+            },
+            {
+              "key": "D",
+              "text": "prompted"
+            }
+          ],
+          "answer": "B",
+          "explain": "主谓宾 submit your monthly expense reports 已完整，缺副词修饰动词 submit → promptly（迅速/准时地）。"
+        },
+        {
+          "num": 4,
+          "stem": "Because the main test bench is under repair, our access to the lab will be ______ restricted.",
+          "options": [
+            {
+              "key": "A",
+              "text": "temporary"
+            },
+            {
+              "key": "B",
+              "text": "temporarily"
+            },
+            {
+              "key": "C",
+              "text": "temporariness"
+            },
+            {
+              "key": "D",
+              "text": "temporal"
+            }
+          ],
+          "answer": "B",
+          "explain": "空格位于 be 和过去分词 restricted 之间，缺副词修饰动作状态 → temporarily（暂时受限）。"
+        },
+        {
+          "num": 5,
+          "stem": "Ms. Lin is responsible for the ______ of all diagnostic equipment in Building B.",
+          "options": [
+            {
+              "key": "A",
+              "text": "maintain"
+            },
+            {
+              "key": "B",
+              "text": "maintained"
+            },
+            {
+              "key": "C",
+              "text": "maintenance"
+            },
+            {
+              "key": "D",
+              "text": "maintaining"
+            }
+          ],
+          "answer": "C",
+          "explain": "经典槽位 the + ____ + of，必选名词 → maintenance（设备维护）。"
+        },
+        {
+          "num": 6,
+          "stem": "The updated navigation software runs much more ______ than the previous release.",
+          "options": [
+            {
+              "key": "A",
+              "text": "efficient"
+            },
+            {
+              "key": "B",
+              "text": "efficiency"
+            },
+            {
+              "key": "C",
+              "text": "efficiently"
+            },
+            {
+              "key": "D",
+              "text": "efficiencies"
+            }
+          ],
+          "answer": "C",
+          "explain": "修饰动词 runs（运行得更高效），需用副词比较级 more efficiently。"
+        },
+        {
+          "num": 7,
+          "stem": "Attendance at tomorrow's ISO safety briefing is ______ for every member of the vehicle control group.",
+          "options": [
+            {
+              "key": "A",
+              "text": "mandate"
+            },
+            {
+              "key": "B",
+              "text": "mandatory"
+            },
+            {
+              "key": "C",
+              "text": "mandatorily"
+            },
+            {
+              "key": "D",
+              "text": "mandated"
+            }
+          ],
+          "answer": "B",
+          "explain": "系动词 is 后作表语，填形容词 → mandatory（强制的）。"
+        },
+        {
+          "num": 8,
+          "stem": "We apologize for any ______ caused by the unexpected power outage this morning.",
+          "options": [
+            {
+              "key": "A",
+              "text": "inconvenient"
+            },
+            {
+              "key": "B",
+              "text": "inconveniently"
+            },
+            {
+              "key": "C",
+              "text": "inconvenience"
+            },
+            {
+              "key": "D",
+              "text": "inconveniences"
+            }
+          ],
+          "answer": "C",
+          "explain": "any 后缺名词，且前文 apologize 对应负面含义 → inconvenience（不便，常作不可数名词）。"
+        },
+        {
+          "num": 9,
+          "stem": "Thank you for your continued ______ during our transition to the new build server.",
+          "options": [
+            {
+              "key": "A",
+              "text": "cooperate"
+            },
+            {
+              "key": "B",
+              "text": "cooperative"
+            },
+            {
+              "key": "C",
+              "text": "cooperatively"
+            },
+            {
+              "key": "D",
+              "text": "cooperation"
+            }
+          ],
+          "answer": "D",
+          "explain": "your continued + ____（所有格+形容词后缺名词）→ cooperation（合作/配合）。"
+        },
+        {
+          "num": 10,
+          "stem": "The supplier will ______ us of any changes to the component delivery schedule.",
+          "options": [
+            {
+              "key": "A",
+              "text": "notify"
+            },
+            {
+              "key": "B",
+              "text": "notification"
+            },
+            {
+              "key": "C",
+              "text": "notified"
+            },
+            {
+              "key": "D",
+              "text": "notifying"
+            }
+          ],
+          "answer": "A",
+          "explain": "情态动词 will 后接动词原形，且固定搭配 notify A of B → notify（通知）。"
+        }
+      ],
+      "listening": [
+        {
+          "id": "w01_part1",
+          "title": "Part 1 照片描述（5 句）",
+          "type": "part1",
+          "audio": "audio/week-01/w01_part1.mp3",
+          "duration": 30.954,
+          "items": [
+            {
+              "id": "q1",
+              "num": 1,
+              "accent": "US_F",
+              "prompt": "An engineer is inspecting a circuit board at a workbench.",
+              "lines": [
+                {
+                  "accent": "US_F",
+                  "text": "An engineer is inspecting a circuit board at a workbench."
+                }
+              ],
+              "choices": [],
+              "answer": null,
+              "explain": "",
+              "cue": {
+                "id": "q1",
+                "label": "Question 1",
+                "start": 0.0,
+                "end": 4.57
+              }
+            },
+            {
+              "id": "q2",
+              "num": 2,
+              "accent": "UK_M",
+              "prompt": "Several employees are gathered around a conference table reviewing blueprints.",
+              "lines": [
+                {
+                  "accent": "UK_M",
+                  "text": "Several employees are gathered around a conference table reviewing blueprints."
+                }
+              ],
+              "choices": [],
+              "answer": null,
+              "explain": "",
+              "cue": {
+                "id": "q2",
+                "label": "Question 2",
+                "start": 5.72,
+                "end": 11.154
+              }
+            },
+            {
+              "id": "q3",
+              "num": 3,
+              "accent": "AU_F",
+              "prompt": "Some boxes of electronic components have been stacked near the loading dock.",
+              "lines": [
+                {
+                  "accent": "AU_F",
+                  "text": "Some boxes of electronic components have been stacked near the loading dock."
+                }
+              ],
+              "choices": [],
+              "answer": null,
+              "explain": "",
+              "cue": {
+                "id": "q3",
+                "label": "Question 3",
+                "start": 12.304,
+                "end": 18.002
+              }
+            },
+            {
+              "id": "q4",
+              "num": 4,
+              "accent": "US_M",
+              "prompt": "A technician is adjusting a monitor mounted on the wall.",
+              "lines": [
+                {
+                  "accent": "US_M",
+                  "text": "A technician is adjusting a monitor mounted on the wall."
+                }
+              ],
+              "choices": [],
+              "answer": null,
+              "explain": "",
+              "cue": {
+                "id": "q4",
+                "label": "Question 4",
+                "start": 19.152,
+                "end": 23.746
+              }
+            },
+            {
+              "id": "q5",
+              "num": 5,
+              "accent": "UK_F",
+              "prompt": "The chairs in the seminar room have been arranged in rows facing the screen.",
+              "lines": [
+                {
+                  "accent": "UK_F",
+                  "text": "The chairs in the seminar room have been arranged in rows facing the screen."
+                }
+              ],
+              "choices": [],
+              "answer": null,
+              "explain": "",
+              "cue": {
+                "id": "q5",
+                "label": "Question 5",
+                "start": 24.896,
+                "end": 30.354
+              }
+            }
+          ]
+        },
+        {
+          "id": "w01_part2",
+          "title": "Part 2 应答快反（10 题）",
+          "type": "part2",
+          "audio": "audio/week-01/w01_part2.mp3",
+          "duration": 207.958,
+          "items": [
+            {
+              "id": "q1",
+              "num": 1,
+              "accent": "US_M",
+              "prompt": "Question 1. When is the software review meeting scheduled to start?",
+              "lines": [
+                {
+                  "accent": "US_M",
+                  "text": "Question 1. When is the software review meeting scheduled to start?"
+                },
+                {
+                  "accent": "UK_F",
+                  "text": "A. In the second-floor conference room."
+                },
+                {
+                  "accent": "UK_F",
+                  "text": "B. At two thirty this afternoon."
+                },
+                {
+                  "accent": "UK_F",
+                  "text": "C. Yes, I reviewed the document already."
+                }
+              ],
+              "choices": [
+                {
+                  "key": "A",
+                  "text": "In the second-floor conference room."
+                },
+                {
+                  "key": "B",
+                  "text": "At two thirty this afternoon."
+                },
+                {
+                  "key": "C",
+                  "text": "Yes, I reviewed the document already."
+                }
+              ],
+              "answer": "B",
+              "explain": "听前3词 When is... 问时间，直接锁定 At two thirty this afternoon。A 是地点，C 是 Yes/No 干扰。",
+              "cue": {
+                "id": "q1",
+                "label": "Question 1",
+                "start": 0.0,
+                "end": 19.768
+              }
+            },
+            {
+              "id": "q2",
+              "num": 2,
+              "accent": "UK_F",
+              "prompt": "Question 2. Who is in charge of ordering the new testing equipment?",
+              "lines": [
+                {
+                  "accent": "UK_F",
+                  "text": "Question 2. Who is in charge of ordering the new testing equipment?"
+                },
+                {
+                  "accent": "US_M",
+                  "text": "A. Mr. Sato in the procurement office."
+                },
+                {
+                  "accent": "US_M",
+                  "text": "B. No, it costs over five thousand dollars."
+                },
+                {
+                  "accent": "US_M",
+                  "text": "C. Next Tuesday morning."
+                }
+              ],
+              "choices": [
+                {
+                  "key": "A",
+                  "text": "Mr. Sato in the procurement office."
+                },
+                {
+                  "key": "B",
+                  "text": "No, it costs over five thousand dollars."
+                },
+                {
+                  "key": "C",
+                  "text": "Next Tuesday morning."
+                }
+              ],
+              "answer": "A",
+              "explain": "Who is in charge of... 问负责人，直接选人名 Mr. Sato in the procurement office。",
+              "cue": {
+                "id": "q2",
+                "label": "Question 2",
+                "start": 20.918,
+                "end": 40.374
+              }
+            },
+            {
+              "id": "q3",
+              "num": 3,
+              "accent": "AU_F",
+              "prompt": "Question 3. Where can I find the revised project schedule?",
+              "lines": [
+                {
+                  "accent": "AU_F",
+                  "text": "Question 3. Where can I find the revised project schedule?"
+                },
+                {
+                  "accent": "US_M",
+                  "text": "A. Because the deadline was extended."
+                },
+                {
+                  "accent": "US_M",
+                  "text": "B. I uploaded it to the shared folder."
+                },
+                {
+                  "accent": "US_M",
+                  "text": "C. About forty-five minutes."
+                }
+              ],
+              "choices": [
+                {
+                  "key": "A",
+                  "text": "Because the deadline was extended."
+                },
+                {
+                  "key": "B",
+                  "text": "I uploaded it to the shared folder."
+                },
+                {
+                  "key": "C",
+                  "text": "About forty-five minutes."
+                }
+              ],
+              "answer": "B",
+              "explain": "Where can I find... 问位置，选 shared folder（共享文件夹）。",
+              "cue": {
+                "id": "q3",
+                "label": "Question 3",
+                "start": 41.524,
+                "end": 60.116
+              }
+            },
+            {
+              "id": "q4",
+              "num": 4,
+              "accent": "US_M",
+              "prompt": "Question 4. Did you notify the client about the shipment delay?",
+              "lines": [
+                {
+                  "accent": "US_M",
+                  "text": "Question 4. Did you notify the client about the shipment delay?"
+                },
+                {
+                  "accent": "AU_F",
+                  "text": "A. Yes, I sent them an email this morning."
+                },
+                {
+                  "accent": "AU_F",
+                  "text": "B. The warehouse near Nagoya station."
+                },
+                {
+                  "accent": "AU_F",
+                  "text": "C. It was postponed until Friday."
+                }
+              ],
+              "choices": [
+                {
+                  "key": "A",
+                  "text": "Yes, I sent them an email this morning."
+                },
+                {
+                  "key": "B",
+                  "text": "The warehouse near Nagoya station."
+                },
+                {
+                  "key": "C",
+                  "text": "It was postponed until Friday."
+                }
+              ],
+              "answer": "A",
+              "explain": "Did you notify... 一般疑问句，A 用 Yes + sent an email 直接呼应 notify。",
+              "cue": {
+                "id": "q4",
+                "label": "Question 4",
+                "start": 61.266,
+                "end": 82.114
+              }
+            },
+            {
+              "id": "q5",
+              "num": 5,
+              "accent": "UK_M",
+              "prompt": "Question 5. Why was the server maintenance rescheduled?",
+              "lines": [
+                {
+                  "accent": "UK_M",
+                  "text": "Question 5. Why was the server maintenance rescheduled?"
+                },
+                {
+                  "accent": "US_F",
+                  "text": "A. On the third floor."
+                },
+                {
+                  "accent": "US_F",
+                  "text": "B. One of the lead technicians was out sick."
+                },
+                {
+                  "accent": "US_F",
+                  "text": "C. Sure, I can help you with that."
+                }
+              ],
+              "choices": [
+                {
+                  "key": "A",
+                  "text": "On the third floor."
+                },
+                {
+                  "key": "B",
+                  "text": "One of the lead technicians was out sick."
+                },
+                {
+                  "key": "C",
+                  "text": "Sure, I can help you with that."
+                }
+              ],
+              "answer": "B",
+              "explain": "Why was... 问原因，B 说明主技术员请病假（TOEIC Part 2 回答 Why 常不带 Because！）。",
+              "cue": {
+                "id": "q5",
+                "label": "Question 5",
+                "start": 83.264,
+                "end": 101.544
+              }
+            },
+            {
+              "id": "q6",
+              "num": 6,
+              "accent": "US_F",
+              "prompt": "Question 6. Could you approve my travel expense report before five?",
+              "lines": [
+                {
+                  "accent": "US_F",
+                  "text": "Question 6. Could you approve my travel expense report before five?"
+                },
+                {
+                  "accent": "UK_M",
+                  "text": "A. I returned from Osaka yesterday."
+                },
+                {
+                  "accent": "UK_M",
+                  "text": "B. Certainly, I'll look at it right after lunch."
+                },
+                {
+                  "accent": "UK_M",
+                  "text": "C. No, the train ticket was quite affordable."
+                }
+              ],
+              "choices": [
+                {
+                  "key": "A",
+                  "text": "I returned from Osaka yesterday."
+                },
+                {
+                  "key": "B",
+                  "text": "Certainly, I'll look at it right after lunch."
+                },
+                {
+                  "key": "C",
+                  "text": "No, the train ticket was quite affordable."
+                }
+              ],
+              "answer": "B",
+              "explain": "Could you approve... 礼貌请求，B 用 Certainly 答应并说明午饭后看。",
+              "cue": {
+                "id": "q6",
+                "label": "Question 6",
+                "start": 102.694,
+                "end": 122.918
+              }
+            },
+            {
+              "id": "q7",
+              "num": 7,
+              "accent": "AU_F",
+              "prompt": "Question 7. How often do we need to run the safety diagnostics?",
+              "lines": [
+                {
+                  "accent": "AU_F",
+                  "text": "Question 7. How often do we need to run the safety diagnostics?"
+                },
+                {
+                  "accent": "US_M",
+                  "text": "A. At least once every two weeks."
+                },
+                {
+                  "accent": "US_M",
+                  "text": "B. In the main testing facility."
+                },
+                {
+                  "accent": "US_M",
+                  "text": "C. Yes, it's mandatory for all vehicles."
+                }
+              ],
+              "choices": [
+                {
+                  "key": "A",
+                  "text": "At least once every two weeks."
+                },
+                {
+                  "key": "B",
+                  "text": "In the main testing facility."
+                },
+                {
+                  "key": "C",
+                  "text": "Yes, it's mandatory for all vehicles."
+                }
+              ],
+              "answer": "A",
+              "explain": "How often... 问频率，锁定 once every two weeks（每两周一次）。",
+              "cue": {
+                "id": "q7",
+                "label": "Question 7",
+                "start": 124.068,
+                "end": 143.86
+              }
+            },
+            {
+              "id": "q8",
+              "num": 8,
+              "accent": "US_M",
+              "prompt": "Question 8. Are you available to join the conference call at three?",
+              "lines": [
+                {
+                  "accent": "US_M",
+                  "text": "Question 8. Are you available to join the conference call at three?"
+                },
+                {
+                  "accent": "UK_F",
+                  "text": "A. Actually, I have a client visit until three thirty."
+                },
+                {
+                  "accent": "UK_F",
+                  "text": "B. It's a very reliable phone system."
+                },
+                {
+                  "accent": "UK_F",
+                  "text": "C. I called the Tokyo branch."
+                }
+              ],
+              "choices": [
+                {
+                  "key": "A",
+                  "text": "Actually, I have a client visit until three thirty."
+                },
+                {
+                  "key": "B",
+                  "text": "It's a very reliable phone system."
+                },
+                {
+                  "key": "C",
+                  "text": "I called the Tokyo branch."
+                }
+              ],
+              "answer": "A",
+              "explain": "高频间接回答：问 3 点有没有空，答“其实我到 3 点半都在见客户”（隐含拒绝）。",
+              "cue": {
+                "id": "q8",
+                "label": "Question 8",
+                "start": 145.01,
+                "end": 165.474
+              }
+            },
+            {
+              "id": "q9",
+              "num": 9,
+              "accent": "UK_F",
+              "prompt": "Question 9. Should we postpone the firmware release or proceed as planned?",
+              "lines": [
+                {
+                  "accent": "UK_F",
+                  "text": "Question 9. Should we postpone the firmware release or proceed as planned?"
+                },
+                {
+                  "accent": "US_M",
+                  "text": "A. Yes, we planned it last month."
+                },
+                {
+                  "accent": "US_M",
+                  "text": "B. Let's wait until the final bug is fixed."
+                },
+                {
+                  "accent": "US_M",
+                  "text": "C. At the headquarters in Tokyo."
+                }
+              ],
+              "choices": [
+                {
+                  "key": "A",
+                  "text": "Yes, we planned it last month."
+                },
+                {
+                  "key": "B",
+                  "text": "Let's wait until the final bug is fixed."
+                },
+                {
+                  "key": "C",
+                  "text": "At the headquarters in Tokyo."
+                }
+              ],
+              "answer": "B",
+              "explain": "选择疑问句（A or B）绝不能用 Yes/No 回答！B 选了等最后一个 bug 修好（即 postpone）。",
+              "cue": {
+                "id": "q9",
+                "label": "Question 9",
+                "start": 166.624,
+                "end": 186.2
+              }
+            },
+            {
+              "id": "q10",
+              "num": 10,
+              "accent": "US_F",
+              "prompt": "Question 10. Haven't you submitted the inspection checklist yet?",
+              "lines": [
+                {
+                  "accent": "US_F",
+                  "text": "Question 10. Haven't you submitted the inspection checklist yet?"
+                },
+                {
+                  "accent": "AU_F",
+                  "text": "A. The inspector arrives next week."
+                },
+                {
+                  "accent": "AU_F",
+                  "text": "B. I'm just adding the last test result now."
+                },
+                {
+                  "accent": "AU_F",
+                  "text": "C. It's a very short list."
+                }
+              ],
+              "choices": [
+                {
+                  "key": "A",
+                  "text": "The inspector arrives next week."
+                },
+                {
+                  "key": "B",
+                  "text": "I'm just adding the last test result now."
+                },
+                {
+                  "key": "C",
+                  "text": "It's a very short list."
+                }
+              ],
+              "answer": "B",
+              "explain": "否定疑问句 Haven't you submitted...，B 间接回应“正在补最后一项测试结果”。",
+              "cue": {
+                "id": "q10",
+                "label": "Question 10",
+                "start": 187.35,
+                "end": 207.358
+              }
+            }
+          ]
+        }
+      ],
+      "part7": [
+        {
+          "title": "Passage 1：内部通知（Day 4，建议 5 分钟）",
+          "body": "**NOTICE TO ALL ENGINEERING STAFF**\n**Parking Lot Repaving & Shuttle Bus Schedule**\n\nBeginning Monday, February 1, the North Employee Parking Lot at the Toyota-shi Technical Center will be closed for repaving and sensor-gate upgrades. The work is expected to last for ten business days and conclude on Friday, February 12.\n\nDuring this period, employees who normally park in the North Lot are asked to use the East Overflow Lot located on Sakae Avenue. A complimentary shuttle bus will run between the East Lot and the main entrance every ten minutes from 7:00 A.M. to 9:30 A.M. and from 5:00 P.M. to 8:00 P.M.\n\nPlease display your company parking permit clearly on your dashboard. Staff members who need temporary bicycle parking may register at the front security desk prior to January 29. For questions, contact Facility Management at ext. 4410.",
+          "questions": [
+            {
+              "num": 1,
+              "stem": "Why will the North Employee Parking Lot be closed?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "To build a new testing lab"
+                },
+                {
+                  "key": "B",
+                  "text": "To resurface the lot and upgrade its entry gates"
+                },
+                {
+                  "key": "C",
+                  "text": "To host an outdoor vehicle exhibition"
+                },
+                {
+                  "key": "D",
+                  "text": "To expand the bicycle storage area"
+                }
+              ],
+              "answer": "B",
+              "explain": "原文第1段：closed for repaving and sensor-gate upgrades → 同义替换为 resurface the lot and upgrade its entry gates。"
+            },
+            {
+              "num": 2,
+              "stem": "What is stated about the shuttle bus?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "It requires a small monthly fee."
+                },
+                {
+                  "key": "B",
+                  "text": "It operates continuously all day."
+                },
+                {
+                  "key": "C",
+                  "text": "It is provided free of charge during commuting hours."
+                },
+                {
+                  "key": "D",
+                  "text": "It stops at Toyota-shi Train Station."
+                }
+              ],
+              "answer": "C",
+              "explain": "原文第2段：complimentary shuttle bus (= free of charge)，运行时间 7:00-9:30 A.M. & 5:00-8:00 P.M. (= commuting hours)。"
+            },
+            {
+              "num": 3,
+              "stem": "What should employees do if they want temporary bicycle parking?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Call extension 4410 on February 1"
+                },
+                {
+                  "key": "B",
+                  "text": "Sign up at the security desk before January 29"
+                },
+                {
+                  "key": "C",
+                  "text": "Email Facility Management their license plate number"
+                },
+                {
+                  "key": "D",
+                  "text": "Park in the East Overflow Lot"
+                }
+              ],
+              "answer": "B",
+              "explain": "原文第3段：register at the front security desk prior to January 29 (= sign up before Jan 29)。"
+            }
+          ]
+        },
+        {
+          "title": "Passage 2：产品质保与固件更新公告（Day 6，建议 6 分钟）",
+          "body": "**Customer Bulletin — AutoLink Diagnostic Scanner Model X200**\n**Important Firmware Update (v3.4)**\n\nDear Valued Customer,\n\nAutoLink Technologies has recently identified a minor software malfunction affecting Model X200 diagnostic scanners manufactured between May and September. Under certain low-temperature conditions, the device may fail to save error logs automatically when connected to hybrid vehicles.\n\nPlease note that this issue does not affect the physical safety of any vehicle and can be resolved completely by installing Firmware Update v3.4. The update is now available for download at `www.autolink-tech.example/support` and takes approximately five minutes to install via USB cable.\n\nCustomers whose units are still under our two-year standard warranty may also request a complimentary pre-loaded USB update drive by filling out the online form before March 31. If your scanner continues to display error code E-12 after updating, please contact our Yokohama Service Center to arrange a free replacement unit.",
+          "questions": [
+            {
+              "num": 4,
+              "stem": "Who is this bulletin intended for?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Hybrid vehicle drivers"
+                },
+                {
+                  "key": "B",
+                  "text": "Owners of a specific diagnostic scanner model"
+                },
+                {
+                  "key": "C",
+                  "text": "Software developers at AutoLink Technologies"
+                },
+                {
+                  "key": "D",
+                  "text": "Staff at the Yokohama Service Center"
+                }
+              ],
+              "answer": "B",
+              "explain": "标题明确为 Customer Bulletin — AutoLink Diagnostic Scanner Model X200，面向该诊断仪用户。"
+            },
+            {
+              "num": 5,
+              "stem": "What problem was discovered with the Model X200?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Its USB cable overheats during installation."
+                },
+                {
+                  "key": "B",
+                  "text": "It cannot connect to standard gasoline vehicles."
+                },
+                {
+                  "key": "C",
+                  "text": "It may not store error logs in cold environments."
+                },
+                {
+                  "key": "D",
+                  "text": "Its battery drains rapidly after two years."
+                }
+              ],
+              "answer": "C",
+              "explain": "原文第1段：Under certain low-temperature conditions, fail to save error logs (= not store error logs in cold environments)。"
+            },
+            {
+              "num": 6,
+              "stem": "How can eligible customers obtain a USB drive containing the update?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "By visiting the Yokohama Service Center in person"
+                },
+                {
+                  "key": "B",
+                  "text": "By submitting an online form before March 31"
+                },
+                {
+                  "key": "C",
+                  "text": "By purchasing an extended warranty plan"
+                },
+                {
+                  "key": "D",
+                  "text": "By returning their current scanner first"
+                }
+              ],
+              "answer": "B",
+              "explain": "原文第3段：request a complimentary pre-loaded USB update drive by filling out the online form before March 31。"
+            },
+            {
+              "num": 7,
+              "stem": "According to the bulletin, when will AutoLink provide a replacement unit?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "If the device was manufactured before May"
+                },
+                {
+                  "key": "B",
+                  "text": "If the customer does not have Internet access"
+                },
+                {
+                  "key": "C",
+                  "text": "If error code E-12 still appears after the firmware update"
+                },
+                {
+                  "key": "D",
+                  "text": "If the installation takes longer than five minutes"
+                }
+              ],
+              "answer": "C",
+              "explain": "原文最后一句：If your scanner continues to display error code E-12 after updating... arrange a free replacement unit。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "M-001",
+      "header": "[M-001] 2026-12-31 | 摸底 #2 |",
+      "tags": [
+        "#jp-trap",
+        "#vocab"
+      ],
+      "lines": [
+        "原题：claim（在 baggage claim / insurance claim 中）",
+        "我的选择：(A) 投诉 → 正确答案：(C) 认领/索赔",
+        "错因分析：典型日语和制英语（クレーム = 投诉）负迁移。",
+        "一句话规则：英文里“投诉”是 complaint；claim = 声称 / 索赔 / 认领。",
+        "复习打卡：[ ] D+1 [ ] D+3 [ ] D+7"
+      ]
+    },
+    {
+      "id": "M-002",
+      "header": "[M-002] 2026-12-31 | 摸底 #4, #5, #9, #10 |",
+      "tags": [
+        "#vocab"
+      ],
+      "lines": [
+        "形近词四连坑：",
+        "revise（修订）≠ *revive*（复活）",
+        "warranty（保修）≠ *warning*（警告）",
+        "complimentary（免费赠送的）≠ *complicated*（复杂的）",
+        "malfunction（故障失灵，mal-坏 + function功能）≠ *manual*（手册）",
+        "一句话规则：看到眼熟词先看词根/后缀，不靠首字母脑补。",
+        "复习打卡：[ ] D+1 [ ] D+3 [ ] D+7"
+      ]
+    },
+    {
+      "id": "M-003",
+      "header": "[M-003] 2026-12-31 | 摸底 #12 |",
+      "tags": [
+        "#grammar-conj"
+      ],
+      "lines": [
+        "原题：______ the minor delay in hardware delivery, the software integration team finished testing on time.",
+        "(A) Although  (B) Because  (C) Despite  (D) Unless",
+        "我的选择：(A) Although → 正确答案：(C) Despite",
+        "错因分析：语义判断对了（虽然），但忽略了 the minor delay in hardware delivery 是名词短语（无谓语动词）。",
+        "一句话规则：Despite + 名词短语；Although + 主谓完整句。",
+        "复习打卡：[ ] D+1 [ ] D+3 [ ] D+7"
+      ]
+    },
+    {
+      "id": "M-004",
+      "header": "[M-004] 2026-12-31 | 摸底 #13 |",
+      "tags": [
+        "#grammar-conj"
+      ],
+      "lines": [
+        "原题：All employees are required to wear their identification badges ______ entering the testing facility.",
+        "(A) prior to  (B) instead  (C) during  (D) because of",
+        "我的选择：(C) during → 正确答案：(A) prior to",
+        "错因分析：during 后只能接时间段名词（如 during the meeting），不接 V-ing；且逻辑是“进入实验室之前”就必须佩戴工牌。",
+        "一句话规则：prior to = before，后接名词或 V-ing。",
+        "复习打卡：[ ] D+1 [ ] D+3 [ ] D+7"
+      ]
+    },
+    {
+      "id": "M-005",
+      "header": "[M-005] 2026-12-31 | 摸底 #17 |",
+      "tags": [
+        "#grammar-verb"
+      ],
+      "lines": [
+        "原题：We look forward to ______ with your Tokyo branch on the next-generation navigation system.",
+        "(A) collaborate  (B) collaborating  (C) collaborated  (D) collaboration",
+        "我的选择：(A) collaborate → 正确答案：(B) collaborating",
+        "错因分析：误把 look forward to 里的 to 当成了不定式 to do。",
+        "一句话规则：look forward to / be committed to / prior to 里的 to 都是介词，后面接 V-ing / 名词。",
+        "复习打卡：[ ] D+1 [ ] D+3 [ ] D+7"
+      ]
+    },
+    {
+      "id": "M-006",
+      "header": "[M-006] 2026-12-31 | 摸底 #19 |",
+      "tags": [
+        "#grammar-conj"
+      ],
+      "lines": [
+        "原题：...routine maintenance this Saturday from 10:00 P.M. to 2:00 A.M. [19], remote access ... will be temporarily unavailable.",
+        "(A) During this time  (B) Because of this  (C) In contrast  (D) As a result of",
+        "我的选择：(D) As a result of → 正确答案：(A) During this time",
+        "错因分析：As a result of 是介词短语，后面必须紧跟名词，不能直接打逗号！表示“因此”单独接逗号必须用 As a result,（没有 of）。",
+        "一句话规则：As a result,（副词短语，接逗号）≠ As a result of + 名词。",
+        "复习打卡：[ ] D+1 [ ] D+3 [ ] D+7"
+      ]
+    },
+    {
+      "id": "M-007",
+      "header": "[M-007] 2026-12-31 | 摸底 #21 |",
+      "tags": [
+        "#grammar-conj"
+      ],
+      "lines": [
+        "原题：...please submit a request form to IT Operations ______ Thursday at 5:00 P.M.",
+        "(A) at  (B) by  (C) on  (D) in",
+        "我的选择：(C) on → 正确答案：(B) by",
+        "错因分析：看到 Thursday 条件反射选了 on，没结合前文 submit a request form 的“截止期限”语境。",
+        "一句话规则：TOEIC 中凡是提交/回复/报名的截止时间（deadline），优先看 by（最晚在…之前）。",
+        "复习打卡：[ ] D+1 [ ] D+3 [ ] D+7"
+      ]
+    },
+    {
+      "id": "M-008",
+      "header": "[M-008] 2026-12-31 | 摸底 #22 |",
+      "tags": [
+        "#grammar-pos",
+        "#vocab"
+      ],
+      "lines": [
+        "原题：We apologize for any ______ this may cause and appreciate your cooperation.",
+        "(A) convenient  (B) conveniently  (C) inconvenience  (D) inconveniences",
+        "我的选择：(A) convenient → 正确答案：(C) inconvenience",
+        "错因分析：一是 any 后缺名词，二是忽略了前面 apologize（道歉）对应的是否定词 inconvenience（不便，常作不可数名词）。",
+        "一句话规则：背熟 TOEIC 邮件黄金结尾句：We apologize for any inconvenience this may cause.",
+        "复习打卡：[ ] D+1 [ ] D+3 [ ] D+7"
+      ]
+    },
+    {
+      "id": "M-009",
+      "header": "[M-009] 2026-12-31 | 摸底 #23 |",
+      "tags": [
+        "#reading-locate"
+      ],
+      "lines": [
+        "原题：What is the main purpose of the email?",
+        "(A) To confirm that an entire order has been delivered  (B) To inform a customer about a partial shipping delay",
+        "我的选择：(A) → 正确答案：(B)",
+        "错因分析：漏看了选项 A 中的绝对词 entire（整个订单）和 has been delivered（已送达）；原文说的是 only 8 units 先发，剩下 4 台延迟。",
+        "一句话规则：Part 7 主旨题慎选含 entire / all / always 等绝对词的选项，务必核对是否“部分”或“尚未发生”。",
+        "复习打卡：[ ] D+1 [ ] D+3 [ ] D+7",
+        "--"
+      ]
+    }
+  ],
+  "jpTraps": {
+    "semantic": [
+      {
+        "word": "claim",
+        "jp": "クレーム（投诉、抱怨）",
+        "real": "声称；索赔；认领（行李等）",
+        "tip": "投诉在 TOEIC 里是 complaint；*baggage claim* 是行李提取处，*insurance claim* 是保险索赔"
+      },
+      {
+        "word": "consent",
+        "jp": "コンセント（电源插座）",
+        "real": "同意、许可",
+        "tip": "电源插座是 outlet / socket；*written consent* = 书面同意"
+      },
+      {
+        "word": "mansion",
+        "jp": "マンション（普通公寓）",
+        "real": "豪宅、大型宅邸",
+        "tip": "普通公寓在 TOEIC 是 apartment / condominium (condo)"
+      },
+      {
+        "word": "smart",
+        "jp": "スマート（苗条、身材好）",
+        "real": "聪明的；智能的；衣着整洁的",
+        "tip": "苗条是 slim；商务语境 *smart* 多指聪明/精明/智能设备"
+      },
+      {
+        "word": "naive",
+        "jp": "ナイーブ（敏感细腻）",
+        "real": "天真的、缺乏经验的（含贬义）",
+        "tip": "敏感细腻是 sensitive，千万别把 *naive* 当成夸人的词"
+      },
+      {
+        "word": "tension",
+        "jp": "テンション（情绪高涨）",
+        "real": "紧张气氛、压力、张力",
+        "tip": "*high tension* 是气氛剑拔弩张，不是“很嗨”"
+      },
+      {
+        "word": "cunning",
+        "jp": "カンニング（考试作弊）",
+        "real": "狡猾的、精明的",
+        "tip": "作弊是 cheating"
+      },
+      {
+        "word": "handle",
+        "jp": "ハンドル（汽车方向盘）",
+        "real": "处理、应对（动词）；把手（名词）",
+        "tip": "车载工程师必避坑！汽车方向盘是 steering wheel；TOEIC 里 *handle inquiries/complaints* = 处理咨询/投诉"
+      },
+      {
+        "word": "front",
+        "jp": "フロント（酒店前台）",
+        "real": "前面、正面",
+        "tip": "酒店前台在 TOEIC 必须说 front desk / reception desk"
+      },
+      {
+        "word": "service",
+        "jp": "サービス（免费赠送）",
+        "real": "服务、维修保养",
+        "tip": "免费赠送在 TOEIC 是 complimentary / free of charge；汽车保养叫 *vehicle servicing*"
+      },
+      {
+        "word": "staff",
+        "jp": "スタッフ（一名员工）",
+        "real": "全体员工（集合名词，不可数）",
+        "tip": "不能说 *a staff*，一名员工要说 a staff member / an employee（Part 5 高频坑！）"
+      },
+      {
+        "word": "cost down",
+        "jp": "コストダウン（降本）",
+        "real": "（非地道英文）",
+        "tip": "TOEIC 考 reduce / cut / lower costs 或 cost reduction"
+      },
+      {
+        "word": "schedule",
+        "jp": "スケジュール（行程表）",
+        "real": "词义一致，但可作动词！",
+        "tip": "*be scheduled to do*（预定做…）、*reschedule*（改期）是 Part 2/5/7 超级高频词"
+      }
+    ],
+    "pronunciation": [
+      {
+        "word": "schedule",
+        "jp": "スケジュール",
+        "real": "美 /ˈskedʒ.uːl/ / 英 /ˈʃed.juːl/",
+        "tip": "英式读“雪酒”！TOEIC 听力有英澳播音员，听到 /ˈʃed.juːl/ 必须秒反应"
+      },
+      {
+        "word": "vehicle",
+        "jp": "ビークル",
+        "real": "/ˈviː.ə.kəl/",
+        "tip": "中间的 h 完全不发音，不是 *ve-hi-cle*"
+      },
+      {
+        "word": "receipt",
+        "jp": "レシート",
+        "real": "/rɪˈsiːt/",
+        "tip": "p 不发音，重音在第二音节（不是 *RE-ceipt*）"
+      },
+      {
+        "word": "colleague",
+        "jp": "コリーグ",
+        "real": "/ˈkɑː.liːɡ/",
+        "tip": "意思是“同事”，发音极短促，常和 *college*（大学）混淆"
+      },
+      {
+        "word": "career",
+        "jp": "キャリア",
+        "real": "/kəˈrɪr/",
+        "tip": "重音在第二音节，易和 carrier（承运商/运营商 /ˈkær.i.ər/）听混"
+      },
+      {
+        "word": "budget",
+        "jp": "バジェット",
+        "real": "/ˈbʌdʒ.ɪt/",
+        "tip": "弱读极快，常连读为 *within budget / over budget*"
+      },
+      {
+        "word": "warranty",
+        "jp": "ワランティ",
+        "real": "/ˈwɔːr.ən.ti/",
+        "tip": "汽车/电子行业高频词（保修），弱读成“沃伦提”"
+      },
+      {
+        "word": "brochure",
+        "jp": "ブロシュア",
+        "real": "美 /broʊˈʃʊr/ / 英 /ˈbrəʊ.ʃər/",
+        "tip": "宣传册，重音常偏后，Part 3/4 旅游与展会高频"
+      },
+      {
+        "word": "archive",
+        "jp": "アーカイブ",
+        "real": "/ˈɑːr.kaɪv/",
+        "tip": "ch 发 /k/，IT/工程文件归档高频"
+      },
+      {
+        "word": "theme",
+        "jp": "テーマ",
+        "real": "/θiːm/",
+        "tip": "日语借自德语 *Thema*，英语读 /θiːm/，结尾没有“啊”音"
+      },
+      {
+        "word": "energy",
+        "jp": "エネルギー",
+        "real": "/ˈen.ər.dʒi/",
+        "tip": "日语借自德语 *Energie*，英语是“艾纳吉”"
+      },
+      {
+        "word": "allergy",
+        "jp": "アレルギー",
+        "real": "/ˈæl.ər.dʒi/",
+        "tip": "同上，英语是“艾勒吉”，餐饮/活动类听力高频"
+      }
+    ]
+  },
+  "cheatsheet": [
+    {
+      "title": "规则 1：看到 4 个选项同词根不同后缀 → 词性题（占比 ~30%，必拿满分）",
+      "body": "先看**空格前后 2 个词**，直接套槽位模板：\n\n| 槽位结构 | 空格必填词性 | 常见高频后缀 |\n| :--- | :---: | :--- |\n| `a / an / the / 所有格(our/its) / 介词` + `____` + `(介词/动词/句末)` | **名词 (n.)** | `-tion / -sion / -ment / -ity / -ance / -ence / -er / -or` |\n| `a / the / 副词` + `____` + `名词` 或 `be / seem / remain` + `____` | **形容词 (adj.)** | `-al / -ive / -ous / -able / -ible / -ful / -ic / -ent` |\n| `____` + `动词/形容词/副词/整个句子` 或 `完整主谓宾` + `____` | **副词 (adv.)** | `-ly`（注意：`friendly / timely / costly / weekly` 是**形容词**！） |\n| `主语` + `____` + `宾语`（句中缺唯一谓语动词） | **动词 (v.)** | `-ize / -ate / -ify / -en`（同时检查时态和单复数） |\n\n> **工程师避坑**：`复合名词`（如 `safety inspection`, `customer satisfaction`）里，名词也可以修饰名词！\n\n---"
+    },
+    {
+      "title": "规则 2：介词 vs 连词 vs 副词（占比 ~15%，最高频陷阱）",
+      "body": "看到空格后接**完整句子（有主语+谓语动词）**还是**名词短语/动名词（无谓语动词）**，一刀切：\n\n| 语义 | 介词（后接 **名词/V-ing**） | 从属连词（后接 **完整句子 S+V**） | 副词（独立修饰，**不能直接连两个句子**） |\n| :--- | :--- | :--- | :--- |\n| **虽然/尽管** | `despite`, `in spite of` | `although`, `though`, `even though` | `however`, `nevertheless` |\n| **因为/由于** | `because of`, `due to`, `owing to` | `because`, `since`, `as`, `now that` | `therefore`, `consequently`, `thus` |\n| **在…期间** | `during` | `while` | `meanwhile` |\n| **在…之前** | `prior to`, `before` | `before` | `previously` |\n| **除非/如果** | `without` | `if`, `unless`, `provided that`, `once` | `otherwise` |\n| **关于** | `regarding`, `concerning`, `about` | — | — |\n\n> **秒杀口诀**：`despite` 后面绝不跟 `of` 也绝不跟句子；`during` 后面绝不跟句子！\n\n---"
+    },
+    {
+      "title": "规则 3：动词题三步排查法（时态 + 语态 + 主谓一致）",
+      "body": "遇到 4 个选项都是同一个动词的变形（如 `review / reviews / reviewed / will be reviewed`），按 `if-else` 顺序排查：\n\n1. **先判是否需要谓语动词**：句子里已经有主谓语动词了吗？如果有且没连词，空格只能填**非谓语**（`to do` / `doing` / `done`）。\n2. **再判主谓一致（单复数）**：找出真正主语（**划掉介词短语 `of / in / with / for ...`**！），例如 `The list of requirements [is / are]` → 主语是 `list`，选 `is`！\n3. **三判主动 vs 被动**：空格后面紧跟宾语名词吗？\n   - 有宾语 → 多为**主动**（`submit the report`）\n   - 无宾语（紧跟介词/副词/句末）→ 多为**被动**（`be submitted by Friday`）\n4. **四看时间信号词**：\n   - `since + 过去时间` / `for the past X years` / `over the last decade` / `recently` → **现在完成时 (`have/has done`)**\n   - `by + 未来时间（如 by next Friday）` → **将来完成时 (`will have done`)** 或 `will be done`\n   - `next week / upcoming / soon` → **一般将来时 (`will do`)**\n   - `last year / ago / yesterday` → **一般过去时 (`did`)**\n   - **时间/条件状语从句**（`when / before / after / until / if / once` 引导）→ **主将从现**（从句用一般现在时代替将来时！）\n\n---"
+    },
+    {
+      "title": "规则 4：代词格与反身代词（送分题，10 秒拿分）",
+      "body": "- `主格 (he/they)`：作主语\n- `宾格 (him/them)`：跟在动词或介词后面\n- `形容词性物主代词 (his/their)`：后面**必须有名词**\n- `名词性物主代词 (his/theirs)`：后面**不能有名词**\n- `反身代词 (himself/themselves)`：主语和宾语是同一人，或强调“亲自”（常搭配 `by oneself`）\n\n---"
+    },
+    {
+      "title": "规则 5：高频固定搭配速记（持续扩充）",
+      "body": "- `be responsible for`（负责）\n- `in charge of`（主管）\n- `comply with`（遵守法规/标准 — 汽车行业 ISO 26262 常见词！）\n- `look forward to + V-ing`（期待，这里的 `to` 是介词！）\n- `be dedicated / committed to + V-ing`（致力于）\n- `in addition to + 名词/V-ing`（除了…之外）\n- `as soon as possible` / `at your earliest convenience`（尽快）\n- `a wide range of` / `a variety of`（各种各样的）"
+    }
+  ]
+}
