@@ -163,6 +163,11 @@ def generate_with_mac_say(
                 cmd.extend(["-v", voice])
             cmd.append(f"{text} [[slnc {pause_ms}]]")
             subprocess.run(cmd, check=True)
+            if not part_file.exists() or part_file.stat().st_size <= 4096:
+                raise RuntimeError(
+                    f"macOS `say` produced an empty audio file for voice={voice!r}. "
+                    "Ensure the voice is installed and speechsynthesisd is accessible."
+                )
             part_files.append(part_file)
 
         if has_ffmpeg:
