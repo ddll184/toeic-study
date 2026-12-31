@@ -14,17 +14,19 @@
 
 ---
 
-## 在线学习网页（GitHub Pages）
+## 在线学习网页（GitHub Pages + 多人组队云同步）
 
-- **在线访问地址**：`https://ddll184.github.io/toeic-study/`（在 GitHub 仓库设置中切换为 Public 并开启 Pages → Branch `main` / `/docs` 后生效）
-- **核心功能**：手机通勤一键磨耳朵（美音→英音→中文→短语连播 + 点击单字精准发声 + 0.8x–1.2x 倍速/单句循环）、Part 1/2 盲听模式、Part 5/7 即时判分、错题本 & 日语避坑清单、以及「一键复制今日战报」回传给 AI 导师同步进度。
+- **在线访问地址**：`https://ddll184.github.io/toeic-study/`
+- **核心功能**：手机通勤一键磨耳朵（美音→英音→中文→短语连播 + 点击单字精准发声 + 0.8x–1.2x 倍速/单句循环）、Part 1/2 盲听模式、Part 5/7 即时判分、**分账号自动错题本** & 日语避坑清单、以及「一键复制今日战报」回传给 AI 导师同步进度。
+- **朋友一起学（邀请制云同步）**：教材由仓库维护者统一更新；按 [supabase/setup-guide.md](./supabase/setup-guide.md) 3 分钟配置免费 Supabase 后，你和朋友各自用邀请账号登录，即可**跨设备自动同步进度**并在看板查看**「🤝 学习搭子进度榜」**（各自错题细节由数据库 RLS 严格隔离私密）。
 - **手机端类 App 体验**：iOS Safari 点击「分享 → 添加到主屏幕」，即可像原生 App 一样全屏打开通勤学习。
 
 ---
 
 ## 目录导航
 
-- **[docs/](./docs/)** — GitHub Pages 在线学习网页（含 `audio/` 真人级神经语音 MP3 与精确时间戳）
+- **[docs/](./docs/)** — GitHub Pages 在线学习网页（含 `audio/` 真人级神经语音 MP3、`assets/config.js` 云同步配置）
+- **[supabase/](./supabase/)** — 免费云端多账号数据库脚本（`schema.sql`）与 3 分钟配置指南（`setup-guide.md`）
 - **[AGENTS.md](./AGENTS.md)** — AI 导师规则（换电脑克隆仓库后打开 Antigravity 即可无缝续学）
 - **[plan/2027-roadmap.md](./plan/2027-roadmap.md)** — 2027 全年四阶段备考路线图与日本考位报名指南
 - **[progress/dashboard.md](./progress/dashboard.md)** — 当前进度看板（阶段、周数、学时、里程碑）

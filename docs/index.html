@@ -24,6 +24,7 @@
       </div>
       <div class="topbar-actions">
         <select id="weekSelect" class="week-select" aria-label="选择学习周"></select>
+        <button id="authBtn" class="icon-btn" title="登录 / 账号与云同步">👤 登录</button>
         <button id="exportBtn" class="icon-btn primary-soft" title="复制今日学习战报给 AI">📋 战报</button>
         <button id="themeBtn" class="icon-btn" title="切换深浅色" aria-label="切换主题">🌓</button>
       </div>
@@ -71,6 +72,17 @@
     <button class="mnav-btn" data-tab="notes"><span>📕</span><small>错题</small></button>
   </nav>
 
+  <!-- Account & Cloud Sync Modal -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="authModalTitle">👤 学习账号与云同步</h3>
+        <button id="closeAuthModalBtn" class="icon-btn" aria-label="关闭">✕</button>
+      </div>
+      <div id="authModalBody"></div>
+    </div>
+  </div>
+
   <!-- Export Report Modal -->
   <div id="reportModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
     <div class="modal-card">
@@ -88,6 +100,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
+  <script src="assets/config.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
