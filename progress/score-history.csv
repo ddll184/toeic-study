@@ -1,2 +1,3 @@
 date,type,material,listening_score,reading_score,total_score,part1_acc,part2_acc,part3_acc,part4_acc,part5_acc,part6_acc,part7_acc,notes
 2026-12-31,estimate,initial-self-assessment,225,225,450,,,,,,,,Initial baseline estimate before diagnostic test
+2026-12-31,diagnostic,2027-01-baseline-test,170,255,425,,,,,62.5%,25.0%,80.0%,Calibrated after user feedback: 15/27 included guesses; weak vocab & pronunciation affected by Japanese Katakana; switching to audio-first 10 words/day strategy
