@@ -95,3 +95,25 @@ create policy "Users delete own buddy summary"
   for delete
   to authenticated
   using (auth.uid() = user_id);
+
+-- 3. Enable Supabase Realtime broadcasts (idempotent; Postgres RLS still enforced!)
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'user_study_state'
+  ) then
+    alter publication supabase_realtime add table public.user_study_state;
+  end if;
+
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'study_buddy_summary'
+  ) then
+    alter publication supabase_realtime add table public.study_buddy_summary;
+  end if;
+end $$;

@@ -18,11 +18,12 @@
 
 ---
 
-## Step 2：一键建表与开启安全策略（30 秒）
+## Step 2：一键建表与开启安全策略 + 实时同步（30 秒）
 
 1. 在左侧菜单点击 **SQL Editor** → **New query**。
-2. 复制本仓库 `supabase/schema.sql` 的全部内容粘贴进去。
+2. 复制本仓库 `supabase/schema.sql` 的全部内容粘贴进去（包含双表 RLS 权限策略 + **Supabase Realtime 实时推送**）。
 3. 点击右下角 **Run**（看到 `Success. No rows returned` 即成功）。
+   - 如果你之前已经跑过旧版 `schema.sql`，重新完整跑一次也完全安全（脚本是幂等的），或者单独执行 `schema.sql` 最底部的 Realtime 开启语句即可。
 
 ---
 

@@ -1,22 +1,33 @@
 (() => {
   const LEGACY_STORAGE_KEY = "toeic_2027_state_v1";
   const STORAGE_PREFIX = "toeic_2027_state_v2:";
+  const DIRTY_PREFIX = "toeic_2027_dirty_v2:";
   const THEME_KEY = "toeic_2027_theme";
   const SUPABASE_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js";
   const SPEEDS = [0.8, 0.9, 1.0, 1.1, 1.2];
+  const SYNC_DEBOUNCE_MS = 300;
+  const FOCUS_PULL_THROTTLE_MS = 4000;
   const CFG = window.TOEIC_CONFIG || {};
+  const Merge = window.ToeicSyncMerge;
+  const CLIENT_ID = `c_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 
   let DATA = null;
   let theme = loadTheme();
 
-  // Auth & Cloud Sync state
+  // Auth & Real-Time Cloud Sync state
   const auth = {
     configured: Boolean(CFG.supabaseUrl && CFG.supabaseAnonKey),
     client: null,
-    user: null, // Supabase User object when logged in
+    user: null,
+    accessToken: null,
+    channel: null,
+    realtimeLive: false,
     syncStatus: "local", // "local" | "syncing" | "synced" | "offline"
+    pushInFlight: false,
+    pushQueued: false,
+    pullInFlight: false,
+    lastPullAt: 0,
     buddies: [],
-    buddiesLoading: false,
     syncTimer: null,
   };
 
@@ -37,7 +48,7 @@
     trapQuery: "",
   };
 
-  /* ---------------- Local State Management (Per-User Isolated) ---------------- */
+  /* ---------------- Local State & Dirty Queue ---------------- */
   function loadTheme() {
     try {
       const saved = localStorage.getItem(THEME_KEY);
@@ -48,77 +59,75 @@
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
-  function defaultState(defaultName = "游客") {
-    return {
-      updatedAt: 0,
-      profile: {
-        displayName: defaultName,
-        targetScore: "730–800",
-      },
-      masteredWords: {},
-      hardWords: {},
-      checkedTasks: {},
-      quizAnswers: {},
-      mistakeReviews: {},
-      personalMistakes: {}, // { [key]: { id, weekId, part, num, stem, picked, answer, explain, addedAt, reviews } }
-    };
-  }
-
-  function normalizeState(raw, fallbackName = "游客") {
-    const base = defaultState(fallbackName);
-    if (!raw || typeof raw !== "object") return base;
-    return {
-      updatedAt: Number(raw.updatedAt) || 0,
-      profile: {
-        displayName: (raw.profile && raw.profile.displayName) || fallbackName,
-        targetScore: (raw.profile && raw.profile.targetScore) || "730–800",
-      },
-      masteredWords: raw.masteredWords || {},
-      hardWords: raw.hardWords || {},
-      checkedTasks: raw.checkedTasks || {},
-      quizAnswers: raw.quizAnswers || {},
-      mistakeReviews: raw.mistakeReviews || {},
-      personalMistakes: raw.personalMistakes || {},
-    };
-  }
-
   function storageKeyFor(scope) {
     return STORAGE_PREFIX + scope;
+  }
+
+  function dirtyKeyFor(scope) {
+    return DIRTY_PREFIX + scope;
   }
 
   function currentScope() {
     return auth.user ? auth.user.id : "guest";
   }
 
+  function isDirty(scope = currentScope()) {
+    try {
+      return localStorage.getItem(dirtyKeyFor(scope)) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function setDirty(flag, scope = currentScope()) {
+    try {
+      if (flag) localStorage.setItem(dirtyKeyFor(scope), "1");
+      else localStorage.removeItem(dirtyKeyFor(scope));
+    } catch {}
+  }
+
   function loadLocalState(scope, fallbackName = "游客") {
     try {
       const raw = localStorage.getItem(storageKeyFor(scope));
-      if (raw) return normalizeState(JSON.parse(raw), fallbackName);
-      // Migrate v1 guest data automatically once
+      if (raw) return Merge.normalizeState(JSON.parse(raw), fallbackName);
       if (scope === "guest") {
         const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
         if (legacyRaw) {
-          const migrated = normalizeState(JSON.parse(legacyRaw), "游客");
+          const migrated = Merge.normalizeState(JSON.parse(legacyRaw), "游客");
           migrated.updatedAt = Date.now();
           localStorage.setItem(storageKeyFor("guest"), JSON.stringify(migrated));
           return migrated;
         }
       }
     } catch {}
-    return defaultState(fallbackName);
+    return Merge.defaultState(fallbackName);
+  }
+
+  function persistLocalOnly() {
+    try {
+      localStorage.setItem(storageKeyFor(currentScope()), JSON.stringify(state));
+    } catch {}
+  }
+
+  function touchField(tsKey) {
+    const now = Date.now();
+    state.fieldTs = state.fieldTs || {};
+    state.fieldTs[tsKey] = now;
+    state.updatedAt = Math.max(state.updatedAt || 0, now);
+    state.lastClientId = CLIENT_ID;
   }
 
   function saveState({ skipCloud = false } = {}) {
     state.updatedAt = Date.now();
-    try {
-      localStorage.setItem(storageKeyFor(currentScope()), JSON.stringify(state));
-    } catch {}
+    state.lastClientId = CLIENT_ID;
+    persistLocalOnly();
     if (!skipCloud && auth.user && auth.client) {
+      setDirty(true);
       scheduleCloudSync();
     }
   }
 
-  /* ---------------- Supabase Cloud Sync ---------------- */
+  /* ---------------- Supabase Auth + Realtime + Resilient Sync ---------------- */
   function loadScriptOnce(src) {
     return new Promise((resolve, reject) => {
       if (window.supabase && typeof window.supabase.createClient === "function") {
@@ -150,16 +159,34 @@
   function updateAuthButton() {
     const btn = document.getElementById("authBtn");
     if (!btn) return;
+    btn.classList.remove("authed", "sync-warn");
     if (auth.user) {
       const name = state.profile.displayName || defaultDisplayNameFromUser(auth.user);
-      const icon = auth.syncStatus === "syncing" ? "⏳" : auth.syncStatus === "offline" ? "📴" : "☁️";
+      const dirty = isDirty();
+      let icon = "☁️";
+      let statusTip = "已同步";
+      if (!navigator.onLine || auth.syncStatus === "offline" || (dirty && auth.syncStatus !== "syncing")) {
+        icon = "📴";
+        statusTip = "离线或有待补传变更，联网后自动合并同步";
+        btn.classList.add("sync-warn");
+      } else if (auth.syncStatus === "syncing") {
+        icon = "⏳";
+        statusTip = "正在同步到云端...";
+        btn.classList.add("authed");
+      } else if (auth.realtimeLive) {
+        icon = "⚡";
+        statusTip = "实时通道已连接 · 多设备秒级同步";
+        btn.classList.add("authed");
+      } else {
+        icon = "☁️";
+        statusTip = "云端已同步（切回页面自动更新）";
+        btn.classList.add("authed");
+      }
       btn.textContent = `${icon} ${name}`;
-      btn.classList.add("authed");
-      btn.title = `已登录：${name}（状态：${auth.syncStatus}）`;
+      btn.title = `${name} · ${statusTip}`;
     } else {
       btn.textContent = auth.configured ? "👤 登录" : "👤 游客";
-      btn.classList.remove("authed");
-      btn.title = auth.configured ? "登录同步进度 & 查看学习搭子" : "本地游客模式（配置 Supabase 后可登录同步）";
+      btn.title = auth.configured ? "登录开启多设备实时同步 & 学习搭子榜" : "本地游客模式（配置 Supabase 后可登录同步）";
     }
   }
 
@@ -176,9 +203,11 @@
       });
       const { data } = await auth.client.auth.getSession();
       if (data && data.session && data.session.user) {
+        auth.accessToken = data.session.access_token || null;
         await onSignedIn(data.session.user);
       }
       auth.client.auth.onAuthStateChange(async (event, session) => {
+        auth.accessToken = session ? session.access_token : null;
         if (event === "SIGNED_IN" && session && session.user) {
           if (!auth.user || auth.user.id !== session.user.id) {
             await onSignedIn(session.user);
@@ -193,41 +222,152 @@
     }
   }
 
-  async function onSignedIn(user) {
-    auth.user = user;
-    const fallbackName = defaultDisplayNameFromUser(user);
-    const localUserState = loadLocalState(user.id, fallbackName);
-    state = localUserState;
-    auth.syncStatus = "syncing";
-    updateAuthButton();
+  function unsubscribeRealtime() {
+    if (auth.channel && auth.client) {
+      try {
+        auth.client.removeChannel(auth.channel);
+      } catch {}
+    }
+    auth.channel = null;
+    auth.realtimeLive = false;
+  }
 
+  function subscribeRealtime() {
+    if (!auth.client || !auth.user) return;
+    unsubscribeRealtime();
+    const uid = auth.user.id;
+    const ch = auth.client
+      .channel(`toeic-sync-${uid}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "user_study_state",
+          filter: `user_id=eq.${uid}`,
+        },
+        (payload) => {
+          const remoteJson = payload && payload.new && payload.new.state_json;
+          if (!remoteJson) return;
+          if (remoteJson.lastClientId === CLIENT_ID && Number(remoteJson.updatedAt) <= state.updatedAt) {
+            return;
+          }
+          applyRemoteStateMerge(remoteJson, { fromRealtime: true });
+        }
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "study_buddy_summary",
+        },
+        (payload) => {
+          const row = payload && payload.new;
+          if (!row || !row.user_id) return;
+          upsertBuddyRowLocally(row);
+          if (DATA && ui.tab === "dashboard") {
+            render();
+          }
+        }
+      )
+      .subscribe((status) => {
+        auth.realtimeLive = status === "SUBSCRIBED";
+        updateAuthButton();
+      });
+
+    auth.channel = ch;
+  }
+
+  function upsertBuddyRowLocally(row) {
+    const idx = auth.buddies.findIndex((b) => b.user_id === row.user_id);
+    if (idx >= 0) auth.buddies[idx] = row;
+    else auth.buddies.push(row);
+    auth.buddies.sort(
+      (a, b) =>
+        (b.mastered_count || 0) - (a.mastered_count || 0) ||
+        new Date(b.updated_at || 0).getTime() - new Date(a.updated_at || 0).getTime()
+    );
+  }
+
+  function applyRemoteStateMerge(remoteJson, { fromRealtime = false } = {}) {
+    if (!auth.user || !remoteJson) return { localChanged: false, remoteBehind: false };
+    const fallbackName = defaultDisplayNameFromUser(auth.user);
+    const { merged, localChanged, remoteBehind } = Merge.mergeStudyStates(state, remoteJson, fallbackName);
+
+    if (localChanged) {
+      state = merged;
+      persistLocalOnly();
+      updateAuthButton();
+      if (DATA) {
+        // Avoid interrupting text cursor if user is typing in search/modal
+        const activeTag = document.activeElement && document.activeElement.tagName;
+        if (activeTag !== "INPUT" && activeTag !== "TEXTAREA") {
+          render();
+        }
+      }
+      if (fromRealtime) {
+        showToast("⚡ 已从另一台设备同步最新进度");
+      }
+    } else if (merged.updatedAt > state.updatedAt) {
+      state = merged;
+      persistLocalOnly();
+    }
+
+    return { localChanged, remoteBehind };
+  }
+
+  async function pullAndMergeFromCloud({ silent = true } = {}) {
+    if (!auth.user || !auth.client || auth.pullInFlight) return false;
+    if (!navigator.onLine) {
+      auth.syncStatus = "offline";
+      updateAuthButton();
+      return false;
+    }
+    auth.pullInFlight = true;
+    auth.lastPullAt = Date.now();
     try {
       const { data: row, error } = await auth.client
         .from("user_study_state")
         .select("state_json, updated_at")
-        .eq("user_id", user.id)
+        .eq("user_id", auth.user.id)
         .maybeSingle();
 
       if (error) throw error;
 
       if (row && row.state_json && Object.keys(row.state_json).length > 0) {
-        const remoteState = normalizeState(row.state_json, fallbackName);
-        if (remoteState.updatedAt >= localUserState.updatedAt) {
-          state = remoteState;
-          localStorage.setItem(storageKeyFor(user.id), JSON.stringify(state));
+        const { remoteBehind } = applyRemoteStateMerge(row.state_json, { fromRealtime: false });
+        if (remoteBehind || isDirty()) {
+          await pushStateToCloud({ skipPrePull: true });
         } else {
-          await pushStateToCloud();
+          setDirty(false);
+          auth.syncStatus = "synced";
         }
       } else {
-        // First login for this user: initialize cloud row
-        await pushStateToCloud();
+        await pushStateToCloud({ skipPrePull: true });
       }
-
-      auth.syncStatus = "synced";
-      await fetchBuddies();
+      updateAuthButton();
+      return true;
     } catch {
       auth.syncStatus = "offline";
+      updateAuthButton();
+      if (!silent) showToast("⚠️ 拉取云端失败，当前使用本机缓存");
+      return false;
+    } finally {
+      auth.pullInFlight = false;
     }
+  }
+
+  async function onSignedIn(user) {
+    auth.user = user;
+    const fallbackName = defaultDisplayNameFromUser(user);
+    state = loadLocalState(user.id, fallbackName);
+    auth.syncStatus = "syncing";
+    updateAuthButton();
+
+    await pullAndMergeFromCloud({ silent: true });
+    await fetchBuddies();
+    subscribeRealtime();
 
     updateAuthButton();
     if (DATA) render();
@@ -235,7 +375,9 @@
 
   function onSignedOut() {
     clearTimeout(auth.syncTimer);
+    unsubscribeRealtime();
     auth.user = null;
+    auth.accessToken = null;
     auth.buddies = [];
     auth.syncStatus = "local";
     state = loadLocalState("guest", "游客");
@@ -249,7 +391,7 @@
     clearTimeout(auth.syncTimer);
     auth.syncTimer = setTimeout(() => {
       pushStateToCloud();
-    }, 1000);
+    }, SYNC_DEBOUNCE_MS);
   }
 
   function computeSummaryPayload() {
@@ -300,11 +442,36 @@
     };
   }
 
-  async function pushStateToCloud() {
+  async function pushStateToCloud({ skipPrePull = false } = {}) {
     if (!auth.user || !auth.client) return false;
+    if (!navigator.onLine) {
+      setDirty(true);
+      auth.syncStatus = "offline";
+      updateAuthButton();
+      return false;
+    }
+    if (auth.pushInFlight) {
+      auth.pushQueued = true;
+      return false;
+    }
+
+    auth.pushInFlight = true;
     auth.syncStatus = "syncing";
     updateAuthButton();
     try {
+      // If Realtime wasn't live or we haven't pulled recently, merge remote first so we never clobber!
+      if (!skipPrePull && (!auth.realtimeLive || Date.now() - auth.lastPullAt > 30000)) {
+        const { data: remoteRow } = await auth.client
+          .from("user_study_state")
+          .select("state_json")
+          .eq("user_id", auth.user.id)
+          .maybeSingle();
+        if (remoteRow && remoteRow.state_json && Object.keys(remoteRow.state_json).length > 0) {
+          applyRemoteStateMerge(remoteRow.state_json, { fromRealtime: false });
+        }
+        auth.lastPullAt = Date.now();
+      }
+
       const nowIso = new Date().toISOString();
       const { error: e1 } = await auth.client.from("user_study_state").upsert(
         {
@@ -317,25 +484,86 @@
       if (e1) throw e1;
 
       if (DATA) {
+        const summary = computeSummaryPayload();
         const { error: e2 } = await auth.client
           .from("study_buddy_summary")
-          .upsert(computeSummaryPayload(), { onConflict: "user_id" });
+          .upsert(summary, { onConflict: "user_id" });
         if (e2) throw e2;
+        upsertBuddyRowLocally(summary);
       }
 
+      setDirty(false);
       auth.syncStatus = "synced";
       updateAuthButton();
       return true;
     } catch {
+      setDirty(true);
       auth.syncStatus = "offline";
       updateAuthButton();
       return false;
+    } finally {
+      auth.pushInFlight = false;
+      if (auth.pushQueued) {
+        auth.pushQueued = false;
+        pushStateToCloud({ skipPrePull: true });
+      }
+    }
+  }
+
+  /**
+   * Flush pending local edits with `keepalive: true` when user locks phone or closes tab,
+   * so actions taken within the last 300ms are never lost!
+   */
+  function flushKeepalive() {
+    if (!auth.user || !auth.accessToken || !CFG.supabaseUrl || !CFG.supabaseAnonKey) return;
+    if (!isDirty() && !auth.syncTimer) return;
+    clearTimeout(auth.syncTimer);
+    auth.syncTimer = null;
+
+    const headers = {
+      apikey: CFG.supabaseAnonKey,
+      Authorization: `Bearer ${auth.accessToken}`,
+      "Content-Type": "application/json",
+      Prefer: "resolution=merge-duplicates,return=minimal",
+    };
+
+    const stateBody = JSON.stringify({
+      user_id: auth.user.id,
+      state_json: state,
+      updated_at: new Date().toISOString(),
+    });
+
+    // Browser keepalive payload limit is 64 KB
+    if (stateBody.length < 60000) {
+      try {
+        fetch(`${CFG.supabaseUrl}/rest/v1/user_study_state?on_conflict=user_id`, {
+          method: "POST",
+          headers,
+          body: stateBody,
+          keepalive: true,
+        }).then((r) => {
+          if (r && r.ok) setDirty(false);
+        }).catch(() => {});
+      } catch {}
+    }
+
+    if (DATA) {
+      const summaryBody = JSON.stringify(computeSummaryPayload());
+      if (summaryBody.length < 60000) {
+        try {
+          fetch(`${CFG.supabaseUrl}/rest/v1/study_buddy_summary?on_conflict=user_id`, {
+            method: "POST",
+            headers,
+            body: summaryBody,
+            keepalive: true,
+          }).catch(() => {});
+        } catch {}
+      }
     }
   }
 
   async function fetchBuddies() {
-    if (!auth.user || !auth.client) return;
-    auth.buddiesLoading = true;
+    if (!auth.user || !auth.client || !navigator.onLine) return;
     try {
       const { data, error } = await auth.client
         .from("study_buddy_summary")
@@ -346,8 +574,49 @@
         auth.buddies = data;
       }
     } catch {}
-    auth.buddiesLoading = false;
   }
+
+  // Lifecycle hooks for instant foreground sync & lock-screen protection
+  document.addEventListener("visibilitychange", async () => {
+    if (!auth.user) return;
+    if (document.visibilityState === "hidden") {
+      flushKeepalive();
+    } else if (document.visibilityState === "visible") {
+      await pullAndMergeFromCloud({ silent: true });
+      await fetchBuddies();
+      if (!auth.realtimeLive) subscribeRealtime();
+      if (DATA && ui.tab === "dashboard") render();
+    }
+  });
+
+  window.addEventListener("pagehide", () => {
+    if (auth.user) flushKeepalive();
+  });
+
+  window.addEventListener("focus", async () => {
+    if (!auth.user) return;
+    if (Date.now() - auth.lastPullAt < FOCUS_PULL_THROTTLE_MS) return;
+    await pullAndMergeFromCloud({ silent: true });
+    await fetchBuddies();
+    if (DATA && ui.tab === "dashboard") render();
+  });
+
+  window.addEventListener("online", async () => {
+    if (!auth.user) return;
+    const hadDirty = isDirty();
+    await pullAndMergeFromCloud({ silent: true });
+    await fetchBuddies();
+    if (!auth.realtimeLive) subscribeRealtime();
+    if (DATA) render();
+    if (hadDirty) showToast("🌐 网络已恢复，离线进度已自动合并同步");
+  });
+
+  window.addEventListener("offline", () => {
+    if (!auth.user) return;
+    auth.realtimeLive = false;
+    auth.syncStatus = "offline";
+    updateAuthButton();
+  });
 
   /* ---------------- Utilities ---------------- */
   function esc(str) {
@@ -407,14 +676,11 @@
 
   function mergeGuestIntoCurrentUser() {
     const g = loadLocalState("guest", "游客");
-    state.masteredWords = { ...g.masteredWords, ...state.masteredWords };
-    state.hardWords = { ...g.hardWords, ...state.hardWords };
-    state.checkedTasks = { ...g.checkedTasks, ...state.checkedTasks };
-    state.quizAnswers = { ...g.quizAnswers, ...state.quizAnswers };
-    state.mistakeReviews = { ...g.mistakeReviews, ...state.mistakeReviews };
-    state.personalMistakes = { ...g.personalMistakes, ...state.personalMistakes };
+    const fallbackName = auth.user ? defaultDisplayNameFromUser(auth.user) : "游客";
+    const { merged } = Merge.mergeStudyStates(state, g, fallbackName);
+    state = merged;
     saveState();
-    showToast("✅ 已将本机游客记录合并到当前账号并开始云同步");
+    showToast("✅ 已将本机游客记录无损合并到当前账号并同步");
     render();
   }
 
@@ -594,10 +860,9 @@
       authModalBody.innerHTML = `
         <p style="margin-top:0;font-size:14px">当前为<strong>本地游客模式</strong>（进度保存在本机浏览器），尚未配置 Supabase 云同步密钥。</p>
         <div class="explain-box" style="margin-bottom:12px">
-          <strong>3 分钟开启多人账号 + 学习搭子榜：</strong><br/>
+          <strong>3 分钟开启多人账号 + 实时同步：</strong><br/>
           1. 按仓库内 <code>supabase/setup-guide.md</code> 创建免费 Supabase 项目并运行 <code>supabase/schema.sql</code>。<br/>
-          2. 在 <code>docs/assets/config.js</code> 填入 <code>supabaseUrl</code> 和公开的 <code>supabaseAnonKey</code> 并 <code>git push</code>。<br/>
-          3. 之后你和朋友即可用邀请账号登录，跨设备自动同步并互看打卡榜！
+          2. 在 <code>docs/assets/config.js</code> 填入 <code>supabaseUrl</code> 和公开的 <code>supabaseAnonKey</code> 并 <code>git push</code>。
         </div>
         <div class="modal-foot">
           <button class="btn btn-primary" id="authDoneCloseBtn">知道了</button>
@@ -608,16 +873,17 @@
     }
 
     if (auth.user) {
-      const syncLabel =
-        auth.syncStatus === "synced"
-          ? "☁️ 已与云端同步"
-          : auth.syncStatus === "syncing"
-          ? "⏳ 正在同步..."
-          : "📴 当前离线（已存本机缓存）";
+      const syncLabel = !navigator.onLine || isDirty()
+        ? "📴 有待补传变更（恢复网络自动无损合并）"
+        : auth.syncStatus === "syncing"
+        ? "⏳ 正在同步..."
+        : auth.realtimeLive
+        ? "⚡ 实时通道在线（多设备秒级同步）"
+        : "☁️ 云端已同步（切回页面自动更新）";
       const showImportGuest = guestHasProgress();
       authModalBody.innerHTML = `
         <div class="sync-banner" style="margin-bottom:14px">
-          <span><strong>${esc(auth.user.email)}</strong> · ${syncLabel}</span>
+          <span><strong>${esc(auth.user.email)}</strong><br/><small>${syncLabel}</small></span>
           <button class="btn btn-soft btn-sm" id="manualSyncBtn">🔄 立即同步</button>
         </div>
         <form id="profileForm">
@@ -640,14 +906,14 @@
       `;
 
       document.getElementById("manualSyncBtn").addEventListener("click", async () => {
-        const ok = await pushStateToCloud();
+        const ok = await pullAndMergeFromCloud({ silent: false });
         if (ok) {
+          await pushStateToCloud({ skipPrePull: true });
           await fetchBuddies();
+          if (!auth.realtimeLive) subscribeRealtime();
           render();
           renderAuthModal();
-          showToast("✅ 云同步完成！");
-        } else {
-          showToast("⚠️ 同步失败，请检查网络或 Supabase 配置");
+          showToast("✅ 已完成双向合并同步！");
         }
       });
 
@@ -655,13 +921,16 @@
         e.preventDefault();
         state.profile.displayName = document.getElementById("profName").value.trim() || "学习者";
         state.profile.targetScore = document.getElementById("profTarget").value.trim() || "730–800";
+        touchField("p:displayName");
+        touchField("p:targetScore");
         saveState({ skipCloud: true });
+        setDirty(true);
         await pushStateToCloud();
         await fetchBuddies();
         updateAuthButton();
         render();
         closeAuthModal();
-        showToast("✅ 个人资料已更新");
+        showToast("✅ 个人资料已同步到所有设备");
       });
 
       const importBtn = document.getElementById("importGuestBtn");
@@ -673,6 +942,7 @@
       }
 
       document.getElementById("signOutBtn").addEventListener("click", async () => {
+        flushKeepalive();
         if (auth.client) await auth.client.auth.signOut();
         onSignedOut();
         closeAuthModal();
@@ -696,7 +966,7 @@
         </div>
         <div class="modal-foot">
           <button type="button" class="btn btn-ghost" id="cancelLoginBtn">继续游客浏览</button>
-          <button type="submit" class="btn btn-primary" id="submitLoginBtn">登录并云同步</button>
+          <button type="submit" class="btn btn-primary" id="submitLoginBtn">登录并开启实时同步</button>
         </div>
       </form>
     `;
@@ -720,6 +990,9 @@
         renderAuthModal("登录失败：用户名/邮箱或密码不正确（请确认管理员已在后台开通账号）。");
         return;
       }
+      if (data && data.session) {
+        auth.accessToken = data.session.access_token || null;
+      }
       if (data && data.user) {
         await onSignedIn(data.user);
         closeAuthModal();
@@ -731,22 +1004,22 @@
   /* ---------------- Personal Mistake Recorder ---------------- */
   function recordQuizAttempt(qKey, picked, qMeta) {
     state.quizAnswers[qKey] = picked;
-    if (qMeta && qMeta.answer) {
-      if (picked !== qMeta.answer) {
-        const existing = state.personalMistakes[qKey];
-        state.personalMistakes[qKey] = {
-          id: qKey,
-          weekId: qMeta.weekId,
-          part: qMeta.part,
-          num: qMeta.num,
-          stem: qMeta.stem,
-          picked,
-          answer: qMeta.answer,
-          explain: qMeta.explain || "",
-          addedAt: new Date().toISOString().slice(0, 10),
-          reviews: existing ? existing.reviews || {} : {},
-        };
-      }
+    touchField(`q:${qKey}`);
+    if (qMeta && qMeta.answer && picked !== qMeta.answer) {
+      const existing = state.personalMistakes[qKey];
+      state.personalMistakes[qKey] = {
+        id: qKey,
+        weekId: qMeta.weekId,
+        part: qMeta.part,
+        num: qMeta.num,
+        stem: qMeta.stem,
+        picked,
+        answer: qMeta.answer,
+        explain: qMeta.explain || "",
+        addedAt: new Date().toISOString().slice(0, 10),
+        reviews: existing ? existing.reviews || {} : {},
+      };
+      touchField(`pm:${qKey}`);
     }
     saveState();
   }
@@ -798,7 +1071,7 @@
           <div class="sync-banner">
             <span>${
               auth.configured
-                ? "登录后自动云同步手机/电脑进度，并和你朋友互相查看打卡动态！"
+                ? "登录后开启多设备秒级实时同步，并和你朋友互相查看打卡动态！"
                 : "目前为本地游客模式；按 <code>supabase/setup-guide.md</code> 填好配置后即可和朋友组队打卡。"
             }</span>
             <button class="btn btn-primary btn-sm" id="openAuthFromDashBtn">${auth.configured ? "👤 立即登录" : "⚙️ 查看配置"}</button>
@@ -849,7 +1122,10 @@
       <div class="card">
         <div class="card-title">
           <span>🤝 学习搭子进度榜（${auth.buddies.length} 人）</span>
-          <button class="btn btn-ghost btn-sm" id="refreshBuddiesBtn">🔄 刷新</button>
+          <div style="display:flex;align-items:center;gap:6px">
+            ${auth.realtimeLive ? `<span class="pill pill-green">⚡ 实时</span>` : ""}
+            <button class="btn btn-ghost btn-sm" id="refreshBuddiesBtn">🔄 同步</button>
+          </div>
         </div>
         <div class="buddy-list">${rowsHtml}</div>
       </div>
@@ -875,13 +1151,20 @@
     const vocabPct = allWeekWords.length ? Math.round((masteredInWeek / allWeekWords.length) * 100) : 0;
     const taskPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
     const myMistakeCount = Object.keys(state.personalMistakes).length;
+    const syncSub = !auth.user
+      ? "💻 本地游客模式"
+      : !navigator.onLine || isDirty()
+      ? "📴 待补传（离线已缓存）"
+      : auth.realtimeLive
+      ? "⚡ 多设备实时同步中"
+      : "☁️ 云端同步中";
 
     return `
       <div class="grid-stats">
         <div class="stat-box">
           <div class="stat-label">${esc(state.profile.displayName)} · 目标分</div>
           <div class="stat-val">${esc(state.profile.targetScore)}</div>
-          <div class="stat-sub">${auth.user ? "☁️ 云端多端同步中" : "💻 本地游客模式"}</div>
+          <div class="stat-sub">${syncSub}</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">本周词汇掌握</div>
@@ -1250,7 +1533,7 @@
     return { total: questions.length, answered, correct, wrong };
   }
 
-  /* ---------------- Render: Notes (Personal Mistakes + Shared Classics + JP Traps + Cheatsheet) ---------------- */
+  /* ---------------- Render: Notes ---------------- */
   function renderNotes() {
     const myMistakes = Object.values(state.personalMistakes);
     const tabsHtml = `
@@ -1270,7 +1553,7 @@
             <div style="font-size:28px;margin-bottom:6px">✨</div>
             <strong>我的错题本目前为空</strong>
             <p style="font-size:13px;color:var(--text-muted);margin:6px 0 0">
-              你在「👂 听力」或「✍️ 刷题」里做错的任何题都会自动收录到这里（按个人账号独立保存、不与他人混淆）。<br/>
+              你在「👂 听力」或「✍️ 刷题」里做错的任何题都会自动收录到这里（按个人账号独立实时同步）。<br/>
               也可以先去隔壁「⭐ 精选易错库」提前避坑！
             </p>
           </div>
@@ -1486,10 +1769,11 @@
     const refreshBuddiesBtn = document.getElementById("refreshBuddiesBtn");
     if (refreshBuddiesBtn) {
       refreshBuddiesBtn.addEventListener("click", async () => {
-        await pushStateToCloud();
+        await pullAndMergeFromCloud({ silent: false });
         await fetchBuddies();
+        if (!auth.realtimeLive) subscribeRealtime();
         render();
-        showToast("✅ 已刷新学习搭子进度");
+        showToast("✅ 已同步最新学习进度");
       });
     }
 
@@ -1503,7 +1787,9 @@
 
     main.querySelectorAll("[data-task-key]").forEach((cb) => {
       cb.addEventListener("change", () => {
-        state.checkedTasks[cb.dataset.taskKey] = cb.checked;
+        const key = cb.dataset.taskKey;
+        state.checkedTasks[key] = cb.checked;
+        touchField(`t:${key}`);
         saveState();
         render();
       });
@@ -1588,8 +1874,9 @@
     main.querySelectorAll("[data-toggle-master]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.toggleMaster;
-        state.masteredWords[key] = !state.masteredWords[key];
-        if (!state.masteredWords[key]) delete state.masteredWords[key];
+        if (state.masteredWords[key]) delete state.masteredWords[key];
+        else state.masteredWords[key] = true;
+        touchField(`m:${key}`);
         saveState();
         render();
       });
@@ -1598,8 +1885,9 @@
     main.querySelectorAll("[data-toggle-hard]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.toggleHard;
-        state.hardWords[key] = !state.hardWords[key];
-        if (!state.hardWords[key]) delete state.hardWords[key];
+        if (state.hardWords[key]) delete state.hardWords[key];
+        else state.hardWords[key] = true;
+        touchField(`h:${key}`);
         saveState();
         render();
       });
@@ -1642,7 +1930,10 @@
       resetListenBtn.addEventListener("click", () => {
         const prefix = `${week.id}:${clip.id}:`;
         Object.keys(state.quizAnswers).forEach((k) => {
-          if (k.startsWith(prefix)) delete state.quizAnswers[k];
+          if (k.startsWith(prefix)) {
+            delete state.quizAnswers[k];
+            touchField(`q:${k}`);
+          }
         });
         saveState();
         render();
@@ -1709,7 +2000,10 @@
       btn.addEventListener("click", () => {
         const prefix = btn.dataset.resetQuiz + ":";
         Object.keys(state.quizAnswers).forEach((k) => {
-          if (k.startsWith(prefix)) delete state.quizAnswers[k];
+          if (k.startsWith(prefix)) {
+            delete state.quizAnswers[k];
+            touchField(`q:${k}`);
+          }
         });
         saveState();
         render();
@@ -1735,7 +2029,9 @@
       btn.addEventListener("click", () => {
         const [mid, step] = btn.dataset.mrev.split(":");
         state.mistakeReviews[mid] = state.mistakeReviews[mid] || {};
-        state.mistakeReviews[mid][step] = !state.mistakeReviews[mid][step];
+        if (state.mistakeReviews[mid][step]) delete state.mistakeReviews[mid][step];
+        else state.mistakeReviews[mid][step] = true;
+        touchField(`mr:${mid}|${step}`);
         saveState();
         render();
       });
@@ -1746,7 +2042,9 @@
         const [mid, step] = btn.dataset.pmrev.split("|");
         if (!state.personalMistakes[mid]) return;
         state.personalMistakes[mid].reviews = state.personalMistakes[mid].reviews || {};
-        state.personalMistakes[mid].reviews[step] = !state.personalMistakes[mid].reviews[step];
+        if (state.personalMistakes[mid].reviews[step]) delete state.personalMistakes[mid].reviews[step];
+        else state.personalMistakes[mid].reviews[step] = true;
+        touchField(`pmr:${mid}|${step}`);
         saveState();
         render();
       });
@@ -1754,7 +2052,9 @@
 
     main.querySelectorAll("[data-pmclear]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        delete state.personalMistakes[btn.dataset.pmclear];
+        const id = btn.dataset.pmclear;
+        delete state.personalMistakes[id];
+        touchField(`pm:${id}`);
         saveState();
         render();
         showToast("✅ 已从我的错题本移出");

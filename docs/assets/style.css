@@ -873,6 +873,12 @@ body.has-audio-bar {
   border-color: transparent;
 }
 
+.icon-btn.sync-warn {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border-color: transparent;
+}
+
 @media (min-width: 768px) {
   .desktop-nav { display: flex; }
   .mobile-nav { display: none; }
